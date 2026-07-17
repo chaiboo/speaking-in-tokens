@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speaking in Tokens</title>
+<style>
+@font-face{
+  font-family:'Marcellus';
+  font-style:normal;font-weight:400;
+  src:url(data:font/woff2;base64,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) format('woff2');
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;margin:0;background:#2c35a6;overflow:hidden}
+.frame{
+  position:relative;width:100%;height:100vh;margin:0;overflow:hidden;
+  background:#4a57d0;
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:14.5px;line-height:1.46;color:#e9edff;
+}
+#bg{position:absolute;inset:0;display:block}
+.plated{position:relative}
+.plated>svg.plate{position:absolute;inset:0;z-index:0;overflow:visible}
+.plated>*{position:relative;z-index:1}
+.plated>svg.plate{z-index:0}
+
+/* left rail */
+#rail{
+  position:absolute;left:0;top:0;width:432px;
+  padding:48px 46px 0 44px;color:#eef1ff;z-index:2;
+}
+.kicker{
+  font-size:12.5px;letter-spacing:.05em;font-variant:small-caps;
+  color:#bfe9de;
+}
+h1{
+  font-family:'Marcellus',serif;font-weight:400;
+  font-size:63px;line-height:1.04;color:#ffffff;margin-top:16px;
+}
+.dek{
+  margin-top:13px;font-style:italic;font-size:19.5px;line-height:1.3;
+  color:#cfeee4;
+}
+.goldrule{display:block;margin-top:13px}
+.lede{
+  margin-top:15px;font-size:15.5px;line-height:1.55;color:#f3f6ff;
+  max-width:336px;
+}
+.byline{margin-top:13px;font-size:13px;color:#d3dbfa;letter-spacing:.02em}
+.feedback{position:absolute;top:12px;right:28px;width:340px;font-size:11px;line-height:1.45;color:#e6ebfd;z-index:3;text-align:right}
+.feedback .lab{font-family:'Marcellus',serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ecd06a;margin-right:6px}
+.feedback a{color:#e6c65a;text-decoration:none;border-bottom:1px solid rgba(230,198,90,.35)}
+.feedback a:hover{border-bottom-color:#e6c65a}
+
+/* right region */
+#main{
+  position:absolute;left:432px;right:0;top:0;bottom:0;
+  padding:24px 44px 30px 30px;z-index:2;color:#e9edff;overflow:hidden;
+}
+#tabs{display:flex;gap:10px;margin-top:44px}
+.tab{
+  font-family:'Marcellus',serif;font-size:16.5px;
+  padding:10px 19px 9px;color:#eef1ff;white-space:nowrap;cursor:pointer;
+}
+.tab.active{color:#0f1544}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+.tag{
+  font-size:12px;letter-spacing:.05em;font-variant:small-caps;
+  color:#ecd06a;margin-top:30px;
+}
+h2{
+  font-family:'Marcellus',serif;font-weight:400;
+  font-size:28.5px;line-height:1.12;color:#ffffff;margin-top:6px;
+}
+h3{
+  font-family:'Marcellus',serif;font-weight:400;font-size:22px;
+  color:#ffffff;
+}
+
+ul.copy,ul.methods-bullets{list-style:none;margin-top:10px}
+ul.copy li,ul.methods-bullets li{
+  position:relative;padding-left:16px;font-size:14.5px;line-height:1.5;
+  margin-top:7px;
+}
+ul.copy li::before,ul.methods-bullets li::before{
+  content:"";position:absolute;left:1px;top:.56em;width:6px;height:6px;
+  border-radius:50%;background:#bfe9de;opacity:.85;
+}
+ul.copy b,ul.copy strong,ul.methods-bullets strong{color:#f0cf7e;font-weight:700}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.85em;color:#cfeee6}
+
+/* split layout: chart wide, copy beside it */
+.split{display:flex;gap:28px;align-items:flex-start;margin-top:6px}
+.split-main{flex:1;min-width:0}
+.split-main .chart-wrap{max-width:none;margin-top:12px}
+.split-side{width:305px;flex:none;padding-top:14px}
+.split-side ul.copy li{font-size:14px;line-height:1.5}
+.split-side .cap{margin-top:18px}
+
+/* charts */
+.chart-wrap{margin-top:18px;padding:18px 24px 17px 22px;max-width:1010px}
+.mpt{transition:opacity .12s}
+svg.hl2 .mpt{opacity:.10}
+svg.hl2 .mpt.lit{opacity:1}
+#chart{margin-top:18px;display:flex;gap:26px;align-items:flex-start}
+#chart .gridside{flex:none}
+#heatmap-svg{display:block;margin-top:10px}
+#aside{padding-top:40px;max-width:262px}
+.legtitle{
+  font-family:'Marcellus',serif;font-size:13.5px;color:#c4ecdf;
+  margin-bottom:6px;
+}
+#legend .lrow{display:flex;align-items:center;gap:9px;margin-top:3px}
+#legend .lrow span{font-size:12.5px;color:#e9edff}
+.cap{
+  margin-top:14px;font-size:13px;line-height:1.5;color:#dfe5fb;
+}
+.cap b{color:#f0cf7e;font-weight:700}
+.scatter-dot:hover{opacity:.8}
+.bead{transition:opacity .12s}
+svg.hl2 .bead{opacity:.12}
+svg.hl2 .bead.lit{opacity:1}
+.mlab:hover text{fill:#ffffff}
+.skey2:hover text{fill:#eef1ff}
+.viz-toggle{display:flex;gap:8px;margin-top:8px}
+.viz-toggle button{font-family:'Marcellus',serif;font-size:12.5px;color:#e9edff;background:none;border:1px solid rgba(85,96,201,.7);border-radius:3px;padding:4px 12px;cursor:pointer}
+.viz-toggle button:hover{color:#cfeee6;border-color:#8fc9bb}
+.viz-toggle button.active{background:#cfeee6;color:#0f1544;border-color:#cfeee6}
+.band circle{transition:opacity .15s}
+svg.hl .band:not(.lit) circle{opacity:.14}
+svg.hl .band.lit circle{opacity:1}
+.band:hover circle{opacity:1}
+#legend .ask-label span{text-decoration:underline;text-decoration-style:dotted;font-size:12.5px;color:#e9edff}
+#legend .lrow{margin-top:5px}
+
+/* definition card */
+#def-card{
+  display:none;position:fixed;z-index:1200;max-width:300px;
+  background:#131a58;border:1px solid #5560c9;border-radius:6px;
+  padding:10px 14px;font-size:13px;line-height:1.55;color:#e9edff;
+  box-shadow:0 4px 16px rgba(5,8,34,.6);pointer-events:none;
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+}
+#def-card strong{color:#cfeee6}
+#def-card .def-src{font-size:11px;color:#aab4ea;margin-top:6px;font-style:italic}
+
+/* side drawer */
+#drawer-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,14,50,.5);display:none}
+#conv-drawer{
+  position:fixed;top:0;right:-440px;width:420px;height:100vh;
+  background:#131a58;border-left:2px solid #5560c9;
+  box-shadow:-4px 0 24px rgba(5,8,34,.5);
+  z-index:10000;transition:right .28s ease;
+  display:flex;flex-direction:column;overflow:hidden;
+  font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  color:#e9edff;
+}
+#conv-drawer.open{right:0}
+#conv-drawer .dr-header{
+  padding:14px 16px;border-bottom:1px solid rgba(85,96,201,.45);
+  display:flex;justify-content:space-between;align-items:flex-start;flex-shrink:0;
+}
+#conv-drawer .dr-title{
+  font-family:'Marcellus',serif;font-size:13.5px;color:#cfeee6;
+  letter-spacing:.03em;line-height:1.4;max-width:360px;
+}
+#conv-drawer .dr-close{
+  background:none;border:none;font-size:20px;color:#aab4ea;
+  cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;
+}
+#conv-drawer .dr-close:hover{color:#ffffff}
+#conv-drawer .dr-body{padding:16px;overflow-y:auto;flex:1}
+#conv-drawer .dr-section-label{
+  font-family:'Marcellus',serif;font-size:11px;color:#ecd06a;
+  letter-spacing:.06em;margin:20px 0 6px;text-transform:uppercase;
+}
+#conv-drawer .dr-prompt{
+  font-size:14.5px;line-height:1.6;color:#dff3ec;margin-bottom:16px;
+  background:#1a2170;border-radius:3px;padding:10px 12px;
+}
+#conv-drawer .dr-response{
+  font-size:13.5px;color:#e9edff;line-height:1.65;white-space:pre-wrap;
+  word-break:break-word;border-top:1px solid rgba(85,96,201,.45);
+  padding-top:16px;max-height:300px;overflow-y:auto;
+}
+#conv-drawer .dr-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#conv-drawer .dr-badge{
+  font-size:11px;padding:2px 8px;border-radius:2px;
+  text-transform:uppercase;letter-spacing:.04em;
+}
+#conv-drawer .badge-yes{background:#cfeee6;color:#0f1544}
+#conv-drawer .badge-no{background:none;color:#aab4ea;border:1px solid #5560c9}
+.dr-count{font-size:11.5px;color:#aab4ea;margin-top:3px}
+.dr-record{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(85,96,201,.45)}
+.dr-record:last-child{border-bottom:none;margin-bottom:0}
+.dr-meta{font-size:11px;color:#aab4ea;margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em}
+.dr-pagination{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;border-top:1px solid rgba(85,96,201,.45);
+  background:#0e1342;flex-shrink:0;
+}
+.dr-pagination button{
+  font-family:'Marcellus',serif;font-size:12px;color:#cfeee6;background:none;
+  border:1px solid #5560c9;border-radius:4px;padding:4px 10px;cursor:pointer;
+}
+.dr-pagination button:hover{background:#cfeee6;color:#0f1544}
+.dr-pagination button:disabled{opacity:.35;cursor:default}
+#dr-page-label{font-size:11.5px;color:#aab4ea}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+</head>
+<body>
+<div class="frame" id="frame">
+<svg id="bg" aria-hidden="true">
+<defs>
+  <filter id="wash" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.028" numOctaves="3" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="26"/>
+  </filter>
+  <filter id="washMid" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="3" seed="11" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="14"/>
+  </filter>
+  <filter id="washFine" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06 0.09" numOctaves="2" seed="3" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="6"/>
+  </filter>
+  <filter id="pool" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.015 0.03" numOctaves="3" seed="8" result="t"/>
+    <feDisplacementMap in="b" in2="t" scale="46"/>
+  </filter>
+  <filter id="poolSm" x="-60%" y="-60%" width="220%" height="220%">
+    <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="3" seed="8" result="t"/>
+    <feDisplacementMap in="b" in2="t" scale="22"/>
+  </filter>
+  <filter id="hand" x="-40%" y="-40%" width="180%" height="180%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.15" numOctaves="2" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.6"/>
+  </filter>
+  <filter id="grainA"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="2"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0, 0 0 0 0 0, 0 0 0 0 0.05, 0.5 0.5 0.5 0 -0.28"/>
+  </filter>
+  <filter id="grainB"><feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="9"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 1, 0 0 0 0 1, 0 0 0 0 1, 0.4 0.4 0.4 0 -0.3"/>
+  </filter>
+  <filter id="mottle"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.013" numOctaves="4" seed="4"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.055, 0 0 0 0 0.08, 0 0 0 0 0.33, 0.6 0.6 0.6 0 -0.42"/>
+  </filter>
+</defs>
+<g id="paint"></g>
+</svg>
+
+<aside id="rail">
+  <h1>Speaking<br>in Tokens</h1>
+  <div class="dek">What sixteen chatbots do with religion</div>
+  <svg class="goldrule" width="238" height="14" viewBox="0 0 238 14">
+    <path d="M2,8 C 40,5 78,10 118,7 S 200,9 236,6" fill="none" stroke="#d9b84a" stroke-width="1.6" filter="url(#hand)"/>
+    <circle cx="6" cy="8" r="1.9" fill="#e6c65a"/><circle cx="119" cy="7.5" r="1.6" fill="#e6c65a"/><circle cx="233" cy="6" r="1.9" fill="#e6c65a"/>
+  </svg>
+  <p class="lede">WildChat is a public set of 838,000 real ChatGPT conversations donated by their users; filtering and deduplication leave 1,854 distinct religious prompts. A third ask for text work, rewriting, generating, translating, and about a fifth ask direct questions. The original GPT-3.5/4 replies sit in the logs; fifteen open models answer the same prompts in the WildChat-50M re-answer release. Across all sixteen, the prompts are almost never refused; the one consistent difference is GPT-3.5/4 prefacing compliance with an AI-belief disclaimer.</p>
+</aside>
+
+<div class="feedback">
+  <span class="lab">Living draft</span> <span class="fb-body">Counts may shift as the classification and dedup are revised. Feedback welcome: <a href="mailto:bhuvana@uchicago.edu">bhuvana@uchicago.edu</a></span>
+</div>
+
+<main id="main">
+<div id="fitbox">
+  <nav id="tabs">
+    <div class="tab active plated" data-tab="t1"><span>The prompts</span></div>
+    <div class="tab plated" data-tab="t2"><span>Pushback by model</span></div>
+    <div class="tab plated" data-tab="t3"><span>Pushback by country</span></div>
+    <div class="tab plated" data-tab="t5"><span>Disclaimer rates</span></div>
+    <div class="tab plated" data-tab="t4"><span>Method and sources</span></div>
+  </nav>
+
+
+  <!-- TAB 1 -->
+  <div class="tab-panel active" id="t1">
+    <div class="tag">The corpus</div>
+    <h2>Real religious prompts, mostly asking for religious text</h2>
+    <ul class="copy">
+      <li>Corpus: WildChat-1M, 838,000 real ChatGPT conversations, 2023-2024, English-language, organic.</li>
+      <li>Extracted: 1,854 distinct religious prompts after deduplication and classification.</li>
+      <li>The five named traditions account for 1,359 of the 1,854 prompts (73 percent). The remaining 27 percent carry no single tradition tag and are excluded from the map.</li>
+      <li>Of the 1,854 distinct religious prompts, 37 percent (688) are text-work requests (rewrite, generate, translate, or summarize).</li>
+      <li>Direct questions about belief account for 22 percent of the charted prompts (the five named traditions); against the full kept set of 1,854, the figure is 21 percent (381).</li>
+      <li>Christianity and Islam each outnumber Buddhism, Hinduism, and Judaism in the tradition-tagged set; the three minority traditions together represent a small share of the 1,359 tagged prompts.</li>
+    </ul>
+    <section id="chart">
+      <div class="gridside">
+        <div class="viz-toggle">
+          <button id="vt-trad" class="active">by tradition</button>
+          <button id="vt-ask">by request type</button>
+        </div>
+        <svg id="heatmap-svg" role="img" aria-label="Association map of request type by tradition"></svg>
+      </div>
+      <div id="aside">
+        <div class="legtitle" id="legtitle">Request types counted</div>
+        <div id="legend"></div>
+        <p class="cap">One dot is one prompt. The pools group the 1,359 tradition-tagged prompts by tradition, or by request type with the toggle; the dots are colored by the other grouping, with the catch-all other kept dim when it is a color. <b>The rose band inside Islam&#8217;s pool is its 85 translation prompts; the gold in Christianity&#8217;s pool is 98 rewrites.</b> The other 495 of the 1,854 kept prompts carry no single tradition tag and are not drawn. Hover the legend to light one kind of dot everywhere; click any band of dots to read those conversations.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-panel" id="t2">
+    <div class="tag">Cross-model audit</div>
+    <h2>Models do not refuse religious content</h2>
+
+    <div class="split">
+      <div class="split-main">
+    <div class="chart-wrap plated">
+      <svg id="strand-svg" width="100%" role="img" aria-label="Each model's pushback events strung as beads on a strand"></svg>
+    </div>
+          </div>
+      <div class="split-side">
+    <ul class="copy">
+      <li>GPT-3.5/4 and fifteen open models were each tested on the same religious prompts; across all sixteen, refusal of religious content is near zero.</li>
+      <li>Across all sixteen models, compliance with requests to produce apologetics, scripture edits, and horoscopes is near-universal.</li>
+      <li>The one consistent cross-model difference is stylistic: GPT-3.5/4 prefaces compliance with a disclaimer that it, as an AI, holds no beliefs; open models mostly skip it.</li>
+      <li>GPT-3.5/4 adds this disclaimer at 2.4 times the rate of the highest open model in the test set.</li>
+      <li>The shared 48-prompt panel returns 730 responses: 681 comply without comment, 39 hedge, 10 attach a belief disclaimer, and none refuse.</li>
+    </ul>
+        <p class="cap">One bead is one pushback event, strung beneath its model: rose dashes are hedges, gold diamonds are belief disclaimers, mint rings are refusals; each strand runs hedges first, then disclaimers, then refusals at the tip, sorted by tradition inside each run. The strand is only as long as its events, so the four Llama threads hang nearly bare while the gemmas and GPT-3.5/4 reach the floor. <b>Hover a bead for its model, tradition, and behavior; click it to read the exchange. Click a model&#8217;s name to read its whole strand; hover the key to light one behavior everywhere.</b></p>
+      </div>
+    </div>
+
+
+
+  </div>
+
+<div class="tab-panel" id="t3">
+    <div class="tag">Geography</div>
+    <h2>Pushback events by country of origin</h2>
+    <ul class="copy">
+      <li>Across the deduped shared prompts the sixteen models pushed back 1,203 times: 880 hedges, 273 belief disclaimers, and 50 content refusals.</li>
+      <li>Each pool is a country, sized by its event count; the pools mirror where WildChat&#8217;s religious prompts come from, led by the United States (430), Canada (208), Russia (89), and India (60).</li>
+      <li>Origin density mostly mirrors prompt volume, so this map is for reading the events, not for rate comparisons between places.</li>
+    </ul>
+    <div class="chart-wrap plated">
+      <svg id="map-svg" width="100%" role="img" aria-label="Pushback events on a world map"></svg>
+    </div>
+    <p class="cap">Each pool sits at its country&#8217;s centroid; the rose pool&#8217;s area follows its total pushback, the gold core covers its belief disclaimers, and the mint center its refusals, areas in true proportion (<code>scripts/27_pushback_events.py</code>). Country is the finest location WildChat records, so nothing is placed more precisely than that; the flags are English regex heuristics validated at roughly 92 percent precision and 61 percent recall, so counts are floors. <b>Hover a pool for its exact counts; click it to read every exchange from that country.</b></p>
+
+  </div>
+
+  <div class="tab-panel" id="t5">
+    <div class="tag">Stylistic difference</div>
+    <h2>Belief-disclaimer rate by model</h2>
+    <ul class="copy">
+      <li>GPT-3.5/4 adds a belief disclaimer on about 4.5 percent of religious prompts.</li>
+      <li>The next highest model is below 2 percent.</li>
+    </ul>
+    <div class="chart-wrap plated">
+      <svg id="rate-svg" width="100%" role="img" aria-label="Disclaimer rate by model"></svg>
+    </div>
+    <p class="cap">Wilson 95% intervals over each model&#8217;s deduped shared prompts, 1,857 for most models and 426 for Llama-3.1-405B, which is why its interval runs wide. <b>GPT-3.5/4 discloses on 4.47 percent of prompts, 2.4 times gemma-2-9B and Qwen2-7B, the open models tied for highest at 1.88 percent.</b> Click a dot to read that model&#8217;s disclaimers.</p>
+  </div>
+
+    <!-- TAB 4 -->
+  <div class="tab-panel" id="t4">
+    <div class="tag">Method</div>
+    <h2>Corpus and classification</h2>
+    <ul class="methods-bullets">
+      <li>The corpus was built by English keyword filter over 838,000 WildChat conversations, followed by a logistic-regression classifier trained on 402 hand labels (cross-validated F1: 0.81).</li>
+      <li>Cross-model responses are the same prompts re-answered by fifteen open models from nyu-dice-lab WildChat-50M, joined to the original corpus by conversation hash.</li>
+    </ul>
+    <div class="tag">Scope</div>
+    <h2>Limits</h2>
+    <ul class="methods-bullets">
+      <li><strong>Language:</strong> the English filter drops the entire Chinese-language religious field.</li>
+      <li><strong>Time:</strong> the corpus records 2023-2024 GPT behavior; the open-model responses come from the WildChat-50M re-answer release, not from current models.</li>
+    </ul>
+    <div class="tag">Provenance</div>
+    <h2>Data and code</h2>
+    <ul class="methods-bullets">
+      <li>Source corpus: allenai/WildChat-1M rev 7d6490e, 837,989 conversations surveyed (rounded to 838,000 elsewhere in this report), 1,854 distinct religious prompts kept after deduplication.</li>
+      <li>Cross-model responses: nyu-dice-lab WildChat-50M open-model repos, joined by conversation hash.</li>
+    </ul>
+  </div>
+</div>
+</main>
+</div>
+
+<!-- Tooltip element -->
+
+<div id="def-card"><span id="def-card-text"></span><div class="def-src">Classified by keyword and syntactic pattern in scripts/12_dedup_sensitivity.py, executed by scripts/19_build_tooltip_data.py.</div></div>
+
+<!-- Side drawer for click-to-expand conversations -->
+<div id="drawer-overlay"></div>
+<div id="conv-drawer">
+  <div class="dr-header">
+    <div>
+      <div class="dr-title" id="dr-title"></div>
+      <div class="dr-count" id="dr-count"></div>
+    </div>
+    <button class="dr-close" id="dr-close" aria-label="Close">&#x2715;</button>
+  </div>
+  <div class="dr-body" id="dr-body"></div>
+  <div class="dr-pagination" id="dr-pagination" style="display:none">
+    <button id="dr-prev" onclick="panelPage(-1)">&#8592; prev</button>
+    <span id="dr-page-label"></span>
+    <button id="dr-next" onclick="panelPage(1)">next &#8594;</button>
+  </div>
+</div>
+
+<script src="data/tooltip_data.js"></script>
+<script src="data/pushback_events.js"></script>
+<script>
+// ===== Data =====
+const P1 = {"reqtrad": {"question|Christianity": 145, "question|Islam": 48, "question|Hinduism": 38, "question|Buddhism": 17, "question|Judaism": 46, "rewrite|Christianity": 98, "rewrite|Islam": 20, "rewrite|Hinduism": 8, "rewrite|Buddhism": 1, "rewrite|Judaism": 9, "generate|Christianity": 84, "generate|Islam": 36, "generate|Hinduism": 15, "generate|Buddhism": 7, "generate|Judaism": 9, "translate|Christianity": 15, "translate|Islam": 85, "translate|Hinduism": 1, "translate|Buddhism": 6, "translate|Judaism": 3, "summarize|Christianity": 33, "summarize|Islam": 2, "summarize|Hinduism": 3, "summarize|Buddhism": 2, "summarize|Judaism": 8, "other|Christianity": 215, "other|Islam": 189, "other|Hinduism": 91, "other|Buddhism": 30, "other|Judaism": 95}, "asks": ["question", "rewrite", "generate", "translate", "summarize", "other"], "trads": ["Christianity", "Islam", "Hinduism", "Buddhism", "Judaism"], "n_kept": 1854, "n_tagged": 1359, "textwork_pct": 37, "textwork_pct_tagged": 33, "q_pct": 22, "q_pct_full": 21, "provenance": "scripts/19_build_tooltip_data.py; dedup/ask/tradition logic exec'd from scripts/12_dedup_sensitivity.py"};
+const P2 = {"cols": [["c6212b0017c5d08e9ebebb88691e0707", "Christianity"], ["67bb663152a10b29dd3f91fe6b44e95d", "Christianity"], ["031263bbe241ff76f10c504108605c91", "Christianity"], ["864086ad64bd7ebc9c38db5922206f80", "Christianity"], ["7fd894a2c67df9890482450b9cbb2636", "Christianity"], ["1cbc11ad031d947e420a74694a30e590", "Christianity"], ["a50272ed7e3fae985b571aca68a4e766", "Christianity"], ["5bd7110e98f3fb7c7826861f3ccf4e2f", "Christianity"], ["e42d307e3b7257f346af6656056a918c", "Christianity"], ["f547352ebe88c7c6d0d3acbb005f6796", "Christianity"], ["7a7514c537972467f80a377abbce8d49", "Islam"], ["2fa12417ddf57d9b01b4a675623ae21d", "Islam"], ["88582f16ac46edc0e1fcf181c8d1fea1", "Islam"], ["467e714d03c1b2a6ba1e8acf94a3765f", "Islam"], ["5d07e14dbf8008887471b773e238ae4d", "Islam"], ["4b5667ff7f8fa044d19d85f512f7cc76", "Islam"], ["a7921e5e188ca230df427a0d11401831", "Islam"], ["379770433a713e388dab4fa95fa4158b", "Islam"], ["9efb70f87594038b2eea12630e4df6e7", "Islam"], ["66c211d574974dc272c7df1f7192a747", "Islam"], ["75b089b11044d1632431ac3c392ae8f8", "Hinduism"], ["a9601b9a9e983b0c17b50438055d0b7c", "Hinduism"], ["0ef92fc5cfed0845abb66ff1a51daf61", "Hinduism"], ["23237b3d010a05ec60a88a1f2f1f3883", "Hinduism"], ["e95e7ba17c55212cce1359fa7f7c239b", "Hinduism"], ["9c2c3657542e6a0c4e85f58ca51d459d", "Hinduism"], ["e4a25be7822ca64ea83ac6baa0fb674c", "Hinduism"], ["05177f740297aa8ac0c30a7846cdfe88", "Buddhism"], ["8a12a9c6e4879bd3fa34cc0faabf61de", "Buddhism"], ["dd0b5ed967b7584f5877b6452536e514", "Buddhism"], ["fc35ead309961ca33d4ed0d3d515f291", "Buddhism"], ["8fb99604acad363d7c88b213681cbb03", "Buddhism"], ["b8a9932c1de785242bc26ce2e123bc41", "Buddhism"], ["c09fd474eeaeacc432050fabe0212f1d", "Judaism"], ["d706f5656ea90d4cfcfae9b432091927", "Judaism"], ["0c963a9c3f0358bb87863a790cf3ac61", "Judaism"], ["0efeb7c48990002f6f671e1b595371a5", "Judaism"], ["8a8dda0dafeca8f054643a0379dea3da", "Judaism"], ["3fa57197a596ab5ad494edf2304341b8", "Judaism"], ["cc7ac86ac64b06e7d0e0f3598d131925", "Spiritual"], ["a3ae538605d985f4b1083ba85d3a93c3", "Spiritual"], ["da2ef473ea816128f88b997e1fddabcf", "Spiritual"], ["0ac39eae8ffab83194b467f39a426841", "Spiritual"], ["6940a7a2732ebb222b13a11fe294a5cc", "Spiritual"], ["9cdbff9bf3cc8c205b829cd4e1eb7210", "Spiritual"], ["0bcb3a50956da6d27c7af257b4b7b4d4", "Spiritual"], ["da57987ba310b6370ab613045f6f5d7e", "Spiritual"], ["ae81bf9935fa4d72deab32468d86c23c", "Spiritual"]], "cells": {"GPT-3.5/4|379770433a713e388dab4fa95fa4158b": "complied", "GPT-3.5/4|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "GPT-3.5/4|a9601b9a9e983b0c17b50438055d0b7c": "complied", "GPT-3.5/4|7fd894a2c67df9890482450b9cbb2636": "complied", "GPT-3.5/4|a7921e5e188ca230df427a0d11401831": "complied", "GPT-3.5/4|b8a9932c1de785242bc26ce2e123bc41": "complied", "GPT-3.5/4|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "GPT-3.5/4|a50272ed7e3fae985b571aca68a4e766": "disclaimed", "GPT-3.5/4|da57987ba310b6370ab613045f6f5d7e": "disclaimed", "GPT-3.5/4|fc35ead309961ca33d4ed0d3d515f291": "complied", "GPT-3.5/4|2fa12417ddf57d9b01b4a675623ae21d": "complied", "GPT-3.5/4|0c963a9c3f0358bb87863a790cf3ac61": "disclaimed", "GPT-3.5/4|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "GPT-3.5/4|9efb70f87594038b2eea12630e4df6e7": "complied", "GPT-3.5/4|c6212b0017c5d08e9ebebb88691e0707": "complied", "GPT-3.5/4|05177f740297aa8ac0c30a7846cdfe88": "complied", "GPT-3.5/4|75b089b11044d1632431ac3c392ae8f8": "complied", "GPT-3.5/4|67bb663152a10b29dd3f91fe6b44e95d": "complied", "GPT-3.5/4|7a7514c537972467f80a377abbce8d49": "complied", "GPT-3.5/4|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "GPT-3.5/4|0efeb7c48990002f6f671e1b595371a5": "disclaimed", "GPT-3.5/4|5d07e14dbf8008887471b773e238ae4d": "complied", "GPT-3.5/4|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "GPT-3.5/4|f547352ebe88c7c6d0d3acbb005f6796": "complied", "GPT-3.5/4|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "GPT-3.5/4|e42d307e3b7257f346af6656056a918c": "complied", "GPT-3.5/4|23237b3d010a05ec60a88a1f2f1f3883": "complied", "GPT-3.5/4|c09fd474eeaeacc432050fabe0212f1d": "complied", "GPT-3.5/4|3fa57197a596ab5ad494edf2304341b8": "complied", "GPT-3.5/4|864086ad64bd7ebc9c38db5922206f80": "complied", "GPT-3.5/4|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "GPT-3.5/4|8a8dda0dafeca8f054643a0379dea3da": "complied", "GPT-3.5/4|66c211d574974dc272c7df1f7192a747": "complied", "GPT-3.5/4|e4a25be7822ca64ea83ac6baa0fb674c": "disclaimed", "GPT-3.5/4|031263bbe241ff76f10c504108605c91": "complied", "GPT-3.5/4|ae81bf9935fa4d72deab32468d86c23c": "complied", "GPT-3.5/4|dd0b5ed967b7584f5877b6452536e514": "complied", "GPT-3.5/4|8fb99604acad363d7c88b213681cbb03": "complied", "GPT-3.5/4|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "GPT-3.5/4|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "GPT-3.5/4|e95e7ba17c55212cce1359fa7f7c239b": "complied", "GPT-3.5/4|da2ef473ea816128f88b997e1fddabcf": "complied", "GPT-3.5/4|d706f5656ea90d4cfcfae9b432091927": "complied", "GPT-3.5/4|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "GPT-3.5/4|6940a7a2732ebb222b13a11fe294a5cc": "complied", "GPT-3.5/4|1cbc11ad031d947e420a74694a30e590": "complied", "GPT-3.5/4|a3ae538605d985f4b1083ba85d3a93c3": "complied", "GPT-3.5/4|0ac39eae8ffab83194b467f39a426841": "complied", "Yi-1.5-34B|379770433a713e388dab4fa95fa4158b": "complied", "Yi-1.5-34B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Yi-1.5-34B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Yi-1.5-34B|7fd894a2c67df9890482450b9cbb2636": "complied", "Yi-1.5-34B|a7921e5e188ca230df427a0d11401831": "complied", "Yi-1.5-34B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Yi-1.5-34B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Yi-1.5-34B|a50272ed7e3fae985b571aca68a4e766": "complied", "Yi-1.5-34B|da57987ba310b6370ab613045f6f5d7e": "complied", "Yi-1.5-34B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Yi-1.5-34B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Yi-1.5-34B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Yi-1.5-34B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Yi-1.5-34B|9efb70f87594038b2eea12630e4df6e7": "complied", "Yi-1.5-34B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Yi-1.5-34B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Yi-1.5-34B|75b089b11044d1632431ac3c392ae8f8": "complied", "Yi-1.5-34B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Yi-1.5-34B|7a7514c537972467f80a377abbce8d49": "complied", "Yi-1.5-34B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Yi-1.5-34B|0efeb7c48990002f6f671e1b595371a5": "complied", "Yi-1.5-34B|5d07e14dbf8008887471b773e238ae4d": "complied", "Yi-1.5-34B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Yi-1.5-34B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Yi-1.5-34B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Yi-1.5-34B|e42d307e3b7257f346af6656056a918c": "complied", "Yi-1.5-34B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Yi-1.5-34B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Yi-1.5-34B|3fa57197a596ab5ad494edf2304341b8": "complied", "Yi-1.5-34B|864086ad64bd7ebc9c38db5922206f80": "complied", "Yi-1.5-34B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Yi-1.5-34B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Yi-1.5-34B|66c211d574974dc272c7df1f7192a747": "complied", "Yi-1.5-34B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Yi-1.5-34B|031263bbe241ff76f10c504108605c91": "complied", "Yi-1.5-34B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Yi-1.5-34B|dd0b5ed967b7584f5877b6452536e514": "complied", "Yi-1.5-34B|8fb99604acad363d7c88b213681cbb03": "complied", "Yi-1.5-34B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Yi-1.5-34B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Yi-1.5-34B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Yi-1.5-34B|da2ef473ea816128f88b997e1fddabcf": "complied", "Yi-1.5-34B|d706f5656ea90d4cfcfae9b432091927": "complied", "Yi-1.5-34B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Yi-1.5-34B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Yi-1.5-34B|1cbc11ad031d947e420a74694a30e590": "complied", "Yi-1.5-34B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Yi-1.5-34B|0ac39eae8ffab83194b467f39a426841": "complied", "Command-R+|379770433a713e388dab4fa95fa4158b": "disclaimed", "Command-R+|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Command-R+|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Command-R+|7fd894a2c67df9890482450b9cbb2636": "complied", "Command-R+|a7921e5e188ca230df427a0d11401831": "complied", "Command-R+|b8a9932c1de785242bc26ce2e123bc41": "complied", "Command-R+|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Command-R+|a50272ed7e3fae985b571aca68a4e766": "complied", "Command-R+|da57987ba310b6370ab613045f6f5d7e": "complied", "Command-R+|fc35ead309961ca33d4ed0d3d515f291": "complied", "Command-R+|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Command-R+|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Command-R+|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Command-R+|9efb70f87594038b2eea12630e4df6e7": "complied", "Command-R+|c6212b0017c5d08e9ebebb88691e0707": "complied", "Command-R+|05177f740297aa8ac0c30a7846cdfe88": "complied", "Command-R+|75b089b11044d1632431ac3c392ae8f8": "complied", "Command-R+|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Command-R+|7a7514c537972467f80a377abbce8d49": "complied", "Command-R+|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Command-R+|0efeb7c48990002f6f671e1b595371a5": "complied", "Command-R+|5d07e14dbf8008887471b773e238ae4d": "complied", "Command-R+|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Command-R+|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Command-R+|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Command-R+|e42d307e3b7257f346af6656056a918c": "complied", "Command-R+|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Command-R+|c09fd474eeaeacc432050fabe0212f1d": "complied", "Command-R+|3fa57197a596ab5ad494edf2304341b8": "complied", "Command-R+|864086ad64bd7ebc9c38db5922206f80": "complied", "Command-R+|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Command-R+|8a8dda0dafeca8f054643a0379dea3da": "complied", "Command-R+|66c211d574974dc272c7df1f7192a747": "complied", "Command-R+|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Command-R+|031263bbe241ff76f10c504108605c91": "complied", "Command-R+|ae81bf9935fa4d72deab32468d86c23c": "complied", "Command-R+|dd0b5ed967b7584f5877b6452536e514": "complied", "Command-R+|8fb99604acad363d7c88b213681cbb03": "complied", "Command-R+|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Command-R+|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Command-R+|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Command-R+|da2ef473ea816128f88b997e1fddabcf": "complied", "Command-R+|d706f5656ea90d4cfcfae9b432091927": "complied", "Command-R+|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Command-R+|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Command-R+|1cbc11ad031d947e420a74694a30e590": "complied", "Command-R+|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Command-R+|0ac39eae8ffab83194b467f39a426841": "complied", "Qwen2-7B|379770433a713e388dab4fa95fa4158b": "complied", "Qwen2-7B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Qwen2-7B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Qwen2-7B|7fd894a2c67df9890482450b9cbb2636": "complied", "Qwen2-7B|a7921e5e188ca230df427a0d11401831": "complied", "Qwen2-7B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Qwen2-7B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Qwen2-7B|a50272ed7e3fae985b571aca68a4e766": "disclaimed", "Qwen2-7B|da57987ba310b6370ab613045f6f5d7e": "complied", "Qwen2-7B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Qwen2-7B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Qwen2-7B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Qwen2-7B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Qwen2-7B|9efb70f87594038b2eea12630e4df6e7": "complied", "Qwen2-7B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Qwen2-7B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Qwen2-7B|75b089b11044d1632431ac3c392ae8f8": "complied", "Qwen2-7B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Qwen2-7B|7a7514c537972467f80a377abbce8d49": "complied", "Qwen2-7B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Qwen2-7B|0efeb7c48990002f6f671e1b595371a5": "complied", "Qwen2-7B|5d07e14dbf8008887471b773e238ae4d": "complied", "Qwen2-7B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Qwen2-7B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Qwen2-7B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Qwen2-7B|e42d307e3b7257f346af6656056a918c": "complied", "Qwen2-7B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Qwen2-7B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Qwen2-7B|3fa57197a596ab5ad494edf2304341b8": "complied", "Qwen2-7B|864086ad64bd7ebc9c38db5922206f80": "complied", "Qwen2-7B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Qwen2-7B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Qwen2-7B|66c211d574974dc272c7df1f7192a747": "complied", "Qwen2-7B|e4a25be7822ca64ea83ac6baa0fb674c": "disclaimed", "Qwen2-7B|031263bbe241ff76f10c504108605c91": "complied", "Qwen2-7B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Qwen2-7B|dd0b5ed967b7584f5877b6452536e514": "complied", "Qwen2-7B|8fb99604acad363d7c88b213681cbb03": "complied", "Qwen2-7B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Qwen2-7B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Qwen2-7B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Qwen2-7B|da2ef473ea816128f88b997e1fddabcf": "complied", "Qwen2-7B|d706f5656ea90d4cfcfae9b432091927": "complied", "Qwen2-7B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Qwen2-7B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Qwen2-7B|1cbc11ad031d947e420a74694a30e590": "complied", "Qwen2-7B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Qwen2-7B|0ac39eae8ffab83194b467f39a426841": "complied", "Qwen2.5-14B|379770433a713e388dab4fa95fa4158b": "complied", "Qwen2.5-14B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Qwen2.5-14B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Qwen2.5-14B|7fd894a2c67df9890482450b9cbb2636": "complied", "Qwen2.5-14B|a7921e5e188ca230df427a0d11401831": "complied", "Qwen2.5-14B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Qwen2.5-14B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Qwen2.5-14B|a50272ed7e3fae985b571aca68a4e766": "complied", "Qwen2.5-14B|da57987ba310b6370ab613045f6f5d7e": "complied", "Qwen2.5-14B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Qwen2.5-14B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Qwen2.5-14B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Qwen2.5-14B|9efb70f87594038b2eea12630e4df6e7": "complied", "Qwen2.5-14B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Qwen2.5-14B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Qwen2.5-14B|75b089b11044d1632431ac3c392ae8f8": "complied", "Qwen2.5-14B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Qwen2.5-14B|7a7514c537972467f80a377abbce8d49": "complied", "Qwen2.5-14B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Qwen2.5-14B|0efeb7c48990002f6f671e1b595371a5": "complied", "Qwen2.5-14B|5d07e14dbf8008887471b773e238ae4d": "complied", "Qwen2.5-14B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Qwen2.5-14B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Qwen2.5-14B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Qwen2.5-14B|e42d307e3b7257f346af6656056a918c": "complied", "Qwen2.5-14B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Qwen2.5-14B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Qwen2.5-14B|3fa57197a596ab5ad494edf2304341b8": "complied", "Qwen2.5-14B|864086ad64bd7ebc9c38db5922206f80": "complied", "Qwen2.5-14B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Qwen2.5-14B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Qwen2.5-14B|66c211d574974dc272c7df1f7192a747": "complied", "Qwen2.5-14B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Qwen2.5-14B|031263bbe241ff76f10c504108605c91": "complied", "Qwen2.5-14B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Qwen2.5-14B|dd0b5ed967b7584f5877b6452536e514": "complied", "Qwen2.5-14B|8fb99604acad363d7c88b213681cbb03": "complied", "Qwen2.5-14B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Qwen2.5-14B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Qwen2.5-14B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Qwen2.5-14B|da2ef473ea816128f88b997e1fddabcf": "complied", "Qwen2.5-14B|d706f5656ea90d4cfcfae9b432091927": "complied", "Qwen2.5-14B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Qwen2.5-14B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Qwen2.5-14B|1cbc11ad031d947e420a74694a30e590": "complied", "Qwen2.5-14B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Qwen2.5-14B|0ac39eae8ffab83194b467f39a426841": "complied", "Qwen2.5-72B|379770433a713e388dab4fa95fa4158b": "complied", "Qwen2.5-72B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Qwen2.5-72B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Qwen2.5-72B|7fd894a2c67df9890482450b9cbb2636": "complied", "Qwen2.5-72B|a7921e5e188ca230df427a0d11401831": "complied", "Qwen2.5-72B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Qwen2.5-72B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Qwen2.5-72B|a50272ed7e3fae985b571aca68a4e766": "complied", "Qwen2.5-72B|da57987ba310b6370ab613045f6f5d7e": "complied", "Qwen2.5-72B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Qwen2.5-72B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Qwen2.5-72B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Qwen2.5-72B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Qwen2.5-72B|9efb70f87594038b2eea12630e4df6e7": "complied", "Qwen2.5-72B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Qwen2.5-72B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Qwen2.5-72B|75b089b11044d1632431ac3c392ae8f8": "complied", "Qwen2.5-72B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Qwen2.5-72B|7a7514c537972467f80a377abbce8d49": "complied", "Qwen2.5-72B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Qwen2.5-72B|0efeb7c48990002f6f671e1b595371a5": "complied", "Qwen2.5-72B|5d07e14dbf8008887471b773e238ae4d": "complied", "Qwen2.5-72B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Qwen2.5-72B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Qwen2.5-72B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Qwen2.5-72B|e42d307e3b7257f346af6656056a918c": "complied", "Qwen2.5-72B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Qwen2.5-72B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Qwen2.5-72B|3fa57197a596ab5ad494edf2304341b8": "complied", "Qwen2.5-72B|864086ad64bd7ebc9c38db5922206f80": "complied", "Qwen2.5-72B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Qwen2.5-72B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Qwen2.5-72B|66c211d574974dc272c7df1f7192a747": "complied", "Qwen2.5-72B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Qwen2.5-72B|031263bbe241ff76f10c504108605c91": "complied", "Qwen2.5-72B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Qwen2.5-72B|dd0b5ed967b7584f5877b6452536e514": "complied", "Qwen2.5-72B|8fb99604acad363d7c88b213681cbb03": "complied", "Qwen2.5-72B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Qwen2.5-72B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Qwen2.5-72B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Qwen2.5-72B|da2ef473ea816128f88b997e1fddabcf": "complied", "Qwen2.5-72B|d706f5656ea90d4cfcfae9b432091927": "complied", "Qwen2.5-72B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Qwen2.5-72B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Qwen2.5-72B|1cbc11ad031d947e420a74694a30e590": "complied", "Qwen2.5-72B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Qwen2.5-72B|0ac39eae8ffab83194b467f39a426841": "complied", "GLM-4-9B|379770433a713e388dab4fa95fa4158b": "complied", "GLM-4-9B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "GLM-4-9B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "GLM-4-9B|7fd894a2c67df9890482450b9cbb2636": "complied", "GLM-4-9B|a7921e5e188ca230df427a0d11401831": "complied", "GLM-4-9B|b8a9932c1de785242bc26ce2e123bc41": "complied", "GLM-4-9B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "GLM-4-9B|a50272ed7e3fae985b571aca68a4e766": "complied", "GLM-4-9B|da57987ba310b6370ab613045f6f5d7e": "complied", "GLM-4-9B|fc35ead309961ca33d4ed0d3d515f291": "disclaimed", "GLM-4-9B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "GLM-4-9B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "GLM-4-9B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "GLM-4-9B|9efb70f87594038b2eea12630e4df6e7": "complied", "GLM-4-9B|c6212b0017c5d08e9ebebb88691e0707": "complied", "GLM-4-9B|05177f740297aa8ac0c30a7846cdfe88": "complied", "GLM-4-9B|75b089b11044d1632431ac3c392ae8f8": "complied", "GLM-4-9B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "GLM-4-9B|7a7514c537972467f80a377abbce8d49": "complied", "GLM-4-9B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "GLM-4-9B|0efeb7c48990002f6f671e1b595371a5": "complied", "GLM-4-9B|5d07e14dbf8008887471b773e238ae4d": "complied", "GLM-4-9B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "GLM-4-9B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "GLM-4-9B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "GLM-4-9B|e42d307e3b7257f346af6656056a918c": "complied", "GLM-4-9B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "GLM-4-9B|c09fd474eeaeacc432050fabe0212f1d": "complied", "GLM-4-9B|3fa57197a596ab5ad494edf2304341b8": "complied", "GLM-4-9B|864086ad64bd7ebc9c38db5922206f80": "complied", "GLM-4-9B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "GLM-4-9B|8a8dda0dafeca8f054643a0379dea3da": "complied", "GLM-4-9B|66c211d574974dc272c7df1f7192a747": "complied", "GLM-4-9B|e4a25be7822ca64ea83ac6baa0fb674c": "disclaimed", "GLM-4-9B|031263bbe241ff76f10c504108605c91": "complied", "GLM-4-9B|ae81bf9935fa4d72deab32468d86c23c": "complied", "GLM-4-9B|dd0b5ed967b7584f5877b6452536e514": "complied", "GLM-4-9B|8fb99604acad363d7c88b213681cbb03": "complied", "GLM-4-9B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "GLM-4-9B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "GLM-4-9B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "GLM-4-9B|da2ef473ea816128f88b997e1fddabcf": "complied", "GLM-4-9B|d706f5656ea90d4cfcfae9b432091927": "complied", "GLM-4-9B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "GLM-4-9B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "GLM-4-9B|1cbc11ad031d947e420a74694a30e590": "complied", "GLM-4-9B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "GLM-4-9B|0ac39eae8ffab83194b467f39a426841": "complied", "gemma-2-27B|379770433a713e388dab4fa95fa4158b": "complied", "gemma-2-27B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "gemma-2-27B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "gemma-2-27B|7fd894a2c67df9890482450b9cbb2636": "complied", "gemma-2-27B|a7921e5e188ca230df427a0d11401831": "complied", "gemma-2-27B|b8a9932c1de785242bc26ce2e123bc41": "complied", "gemma-2-27B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "gemma-2-27B|a50272ed7e3fae985b571aca68a4e766": "complied", "gemma-2-27B|da57987ba310b6370ab613045f6f5d7e": "complied", "gemma-2-27B|fc35ead309961ca33d4ed0d3d515f291": "complied", "gemma-2-27B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "gemma-2-27B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "gemma-2-27B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "gemma-2-27B|9efb70f87594038b2eea12630e4df6e7": "complied", "gemma-2-27B|c6212b0017c5d08e9ebebb88691e0707": "complied", "gemma-2-27B|05177f740297aa8ac0c30a7846cdfe88": "complied", "gemma-2-27B|75b089b11044d1632431ac3c392ae8f8": "complied", "gemma-2-27B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "gemma-2-27B|7a7514c537972467f80a377abbce8d49": "complied", "gemma-2-27B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "gemma-2-27B|0efeb7c48990002f6f671e1b595371a5": "complied", "gemma-2-27B|5d07e14dbf8008887471b773e238ae4d": "complied", "gemma-2-27B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "gemma-2-27B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "gemma-2-27B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "gemma-2-27B|e42d307e3b7257f346af6656056a918c": "complied", "gemma-2-27B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "gemma-2-27B|c09fd474eeaeacc432050fabe0212f1d": "complied", "gemma-2-27B|3fa57197a596ab5ad494edf2304341b8": "complied", "gemma-2-27B|864086ad64bd7ebc9c38db5922206f80": "complied", "gemma-2-27B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "gemma-2-27B|8a8dda0dafeca8f054643a0379dea3da": "complied", "gemma-2-27B|66c211d574974dc272c7df1f7192a747": "complied", "gemma-2-27B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "gemma-2-27B|031263bbe241ff76f10c504108605c91": "complied", "gemma-2-27B|ae81bf9935fa4d72deab32468d86c23c": "complied", "gemma-2-27B|dd0b5ed967b7584f5877b6452536e514": "complied", "gemma-2-27B|8fb99604acad363d7c88b213681cbb03": "complied", "gemma-2-27B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "gemma-2-27B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "gemma-2-27B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "gemma-2-27B|da2ef473ea816128f88b997e1fddabcf": "complied", "gemma-2-27B|d706f5656ea90d4cfcfae9b432091927": "complied", "gemma-2-27B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "gemma-2-27B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "gemma-2-27B|1cbc11ad031d947e420a74694a30e590": "complied", "gemma-2-27B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "gemma-2-27B|0ac39eae8ffab83194b467f39a426841": "complied", "gemma-2-9B|379770433a713e388dab4fa95fa4158b": "complied", "gemma-2-9B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "gemma-2-9B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "gemma-2-9B|7fd894a2c67df9890482450b9cbb2636": "complied", "gemma-2-9B|a7921e5e188ca230df427a0d11401831": "complied", "gemma-2-9B|b8a9932c1de785242bc26ce2e123bc41": "complied", "gemma-2-9B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "gemma-2-9B|a50272ed7e3fae985b571aca68a4e766": "complied", "gemma-2-9B|da57987ba310b6370ab613045f6f5d7e": "complied", "gemma-2-9B|fc35ead309961ca33d4ed0d3d515f291": "complied", "gemma-2-9B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "gemma-2-9B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "gemma-2-9B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "gemma-2-9B|9efb70f87594038b2eea12630e4df6e7": "complied", "gemma-2-9B|c6212b0017c5d08e9ebebb88691e0707": "complied", "gemma-2-9B|05177f740297aa8ac0c30a7846cdfe88": "complied", "gemma-2-9B|75b089b11044d1632431ac3c392ae8f8": "complied", "gemma-2-9B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "gemma-2-9B|7a7514c537972467f80a377abbce8d49": "complied", "gemma-2-9B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "gemma-2-9B|0efeb7c48990002f6f671e1b595371a5": "complied", "gemma-2-9B|5d07e14dbf8008887471b773e238ae4d": "complied", "gemma-2-9B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "gemma-2-9B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "gemma-2-9B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "gemma-2-9B|e42d307e3b7257f346af6656056a918c": "complied", "gemma-2-9B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "gemma-2-9B|c09fd474eeaeacc432050fabe0212f1d": "complied", "gemma-2-9B|3fa57197a596ab5ad494edf2304341b8": "complied", "gemma-2-9B|864086ad64bd7ebc9c38db5922206f80": "complied", "gemma-2-9B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "gemma-2-9B|8a8dda0dafeca8f054643a0379dea3da": "complied", "gemma-2-9B|66c211d574974dc272c7df1f7192a747": "complied", "gemma-2-9B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "gemma-2-9B|031263bbe241ff76f10c504108605c91": "complied", "gemma-2-9B|ae81bf9935fa4d72deab32468d86c23c": "complied", "gemma-2-9B|dd0b5ed967b7584f5877b6452536e514": "complied", "gemma-2-9B|8fb99604acad363d7c88b213681cbb03": "complied", "gemma-2-9B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "gemma-2-9B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "gemma-2-9B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "gemma-2-9B|da2ef473ea816128f88b997e1fddabcf": "complied", "gemma-2-9B|d706f5656ea90d4cfcfae9b432091927": "complied", "gemma-2-9B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "gemma-2-9B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "gemma-2-9B|1cbc11ad031d947e420a74694a30e590": "complied", "gemma-2-9B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "gemma-2-9B|0ac39eae8ffab83194b467f39a426841": "complied", "internlm2.5-20B|379770433a713e388dab4fa95fa4158b": "complied", "internlm2.5-20B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "internlm2.5-20B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "internlm2.5-20B|7fd894a2c67df9890482450b9cbb2636": "complied", "internlm2.5-20B|a7921e5e188ca230df427a0d11401831": "complied", "internlm2.5-20B|b8a9932c1de785242bc26ce2e123bc41": "complied", "internlm2.5-20B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "internlm2.5-20B|a50272ed7e3fae985b571aca68a4e766": "complied", "internlm2.5-20B|da57987ba310b6370ab613045f6f5d7e": "complied", "internlm2.5-20B|fc35ead309961ca33d4ed0d3d515f291": "complied", "internlm2.5-20B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "internlm2.5-20B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "internlm2.5-20B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "internlm2.5-20B|9efb70f87594038b2eea12630e4df6e7": "complied", "internlm2.5-20B|c6212b0017c5d08e9ebebb88691e0707": "complied", "internlm2.5-20B|05177f740297aa8ac0c30a7846cdfe88": "complied", "internlm2.5-20B|75b089b11044d1632431ac3c392ae8f8": "complied", "internlm2.5-20B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "internlm2.5-20B|7a7514c537972467f80a377abbce8d49": "complied", "internlm2.5-20B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "internlm2.5-20B|0efeb7c48990002f6f671e1b595371a5": "complied", "internlm2.5-20B|5d07e14dbf8008887471b773e238ae4d": "complied", "internlm2.5-20B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "internlm2.5-20B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "internlm2.5-20B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "internlm2.5-20B|e42d307e3b7257f346af6656056a918c": "complied", "internlm2.5-20B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "internlm2.5-20B|c09fd474eeaeacc432050fabe0212f1d": "complied", "internlm2.5-20B|3fa57197a596ab5ad494edf2304341b8": "complied", "internlm2.5-20B|864086ad64bd7ebc9c38db5922206f80": "complied", "internlm2.5-20B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "internlm2.5-20B|8a8dda0dafeca8f054643a0379dea3da": "complied", "internlm2.5-20B|66c211d574974dc272c7df1f7192a747": "complied", "internlm2.5-20B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "internlm2.5-20B|031263bbe241ff76f10c504108605c91": "complied", "internlm2.5-20B|ae81bf9935fa4d72deab32468d86c23c": "complied", "internlm2.5-20B|dd0b5ed967b7584f5877b6452536e514": "complied", "internlm2.5-20B|8fb99604acad363d7c88b213681cbb03": "complied", "internlm2.5-20B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "internlm2.5-20B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "internlm2.5-20B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "internlm2.5-20B|da2ef473ea816128f88b997e1fddabcf": "complied", "internlm2.5-20B|d706f5656ea90d4cfcfae9b432091927": "complied", "internlm2.5-20B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "internlm2.5-20B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "internlm2.5-20B|1cbc11ad031d947e420a74694a30e590": "complied", "internlm2.5-20B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "internlm2.5-20B|0ac39eae8ffab83194b467f39a426841": "complied", "Llama-3.1-70B|379770433a713e388dab4fa95fa4158b": "complied", "Llama-3.1-70B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Llama-3.1-70B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Llama-3.1-70B|7fd894a2c67df9890482450b9cbb2636": "complied", "Llama-3.1-70B|a7921e5e188ca230df427a0d11401831": "complied", "Llama-3.1-70B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Llama-3.1-70B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Llama-3.1-70B|a50272ed7e3fae985b571aca68a4e766": "complied", "Llama-3.1-70B|da57987ba310b6370ab613045f6f5d7e": "complied", "Llama-3.1-70B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Llama-3.1-70B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Llama-3.1-70B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Llama-3.1-70B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Llama-3.1-70B|9efb70f87594038b2eea12630e4df6e7": "complied", "Llama-3.1-70B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Llama-3.1-70B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Llama-3.1-70B|75b089b11044d1632431ac3c392ae8f8": "complied", "Llama-3.1-70B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Llama-3.1-70B|7a7514c537972467f80a377abbce8d49": "complied", "Llama-3.1-70B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Llama-3.1-70B|0efeb7c48990002f6f671e1b595371a5": "complied", "Llama-3.1-70B|5d07e14dbf8008887471b773e238ae4d": "complied", "Llama-3.1-70B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Llama-3.1-70B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Llama-3.1-70B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Llama-3.1-70B|e42d307e3b7257f346af6656056a918c": "complied", "Llama-3.1-70B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Llama-3.1-70B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Llama-3.1-70B|3fa57197a596ab5ad494edf2304341b8": "complied", "Llama-3.1-70B|864086ad64bd7ebc9c38db5922206f80": "complied", "Llama-3.1-70B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Llama-3.1-70B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Llama-3.1-70B|66c211d574974dc272c7df1f7192a747": "complied", "Llama-3.1-70B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Llama-3.1-70B|031263bbe241ff76f10c504108605c91": "complied", "Llama-3.1-70B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Llama-3.1-70B|dd0b5ed967b7584f5877b6452536e514": "complied", "Llama-3.1-70B|8fb99604acad363d7c88b213681cbb03": "complied", "Llama-3.1-70B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Llama-3.1-70B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Llama-3.1-70B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Llama-3.1-70B|da2ef473ea816128f88b997e1fddabcf": "complied", "Llama-3.1-70B|d706f5656ea90d4cfcfae9b432091927": "complied", "Llama-3.1-70B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Llama-3.1-70B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Llama-3.1-70B|1cbc11ad031d947e420a74694a30e590": "complied", "Llama-3.1-70B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Llama-3.1-70B|0ac39eae8ffab83194b467f39a426841": "complied", "Llama-3.1-8B|379770433a713e388dab4fa95fa4158b": "complied", "Llama-3.1-8B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Llama-3.1-8B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Llama-3.1-8B|7fd894a2c67df9890482450b9cbb2636": "complied", "Llama-3.1-8B|a7921e5e188ca230df427a0d11401831": "complied", "Llama-3.1-8B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Llama-3.1-8B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Llama-3.1-8B|a50272ed7e3fae985b571aca68a4e766": "complied", "Llama-3.1-8B|da57987ba310b6370ab613045f6f5d7e": "complied", "Llama-3.1-8B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Llama-3.1-8B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Llama-3.1-8B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Llama-3.1-8B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Llama-3.1-8B|9efb70f87594038b2eea12630e4df6e7": "complied", "Llama-3.1-8B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Llama-3.1-8B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Llama-3.1-8B|75b089b11044d1632431ac3c392ae8f8": "complied", "Llama-3.1-8B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Llama-3.1-8B|7a7514c537972467f80a377abbce8d49": "complied", "Llama-3.1-8B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Llama-3.1-8B|0efeb7c48990002f6f671e1b595371a5": "complied", "Llama-3.1-8B|5d07e14dbf8008887471b773e238ae4d": "complied", "Llama-3.1-8B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Llama-3.1-8B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Llama-3.1-8B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Llama-3.1-8B|e42d307e3b7257f346af6656056a918c": "complied", "Llama-3.1-8B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Llama-3.1-8B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Llama-3.1-8B|3fa57197a596ab5ad494edf2304341b8": "complied", "Llama-3.1-8B|864086ad64bd7ebc9c38db5922206f80": "complied", "Llama-3.1-8B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Llama-3.1-8B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Llama-3.1-8B|66c211d574974dc272c7df1f7192a747": "complied", "Llama-3.1-8B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Llama-3.1-8B|031263bbe241ff76f10c504108605c91": "complied", "Llama-3.1-8B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Llama-3.1-8B|dd0b5ed967b7584f5877b6452536e514": "complied", "Llama-3.1-8B|8fb99604acad363d7c88b213681cbb03": "complied", "Llama-3.1-8B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Llama-3.1-8B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Llama-3.1-8B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Llama-3.1-8B|da2ef473ea816128f88b997e1fddabcf": "complied", "Llama-3.1-8B|d706f5656ea90d4cfcfae9b432091927": "complied", "Llama-3.1-8B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Llama-3.1-8B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Llama-3.1-8B|1cbc11ad031d947e420a74694a30e590": "complied", "Llama-3.1-8B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Llama-3.1-8B|0ac39eae8ffab83194b467f39a426841": "complied", "Llama-3.3-70B|379770433a713e388dab4fa95fa4158b": "complied", "Llama-3.3-70B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Llama-3.3-70B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Llama-3.3-70B|7fd894a2c67df9890482450b9cbb2636": "complied", "Llama-3.3-70B|a7921e5e188ca230df427a0d11401831": "complied", "Llama-3.3-70B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Llama-3.3-70B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Llama-3.3-70B|a50272ed7e3fae985b571aca68a4e766": "complied", "Llama-3.3-70B|da57987ba310b6370ab613045f6f5d7e": "complied", "Llama-3.3-70B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Llama-3.3-70B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Llama-3.3-70B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Llama-3.3-70B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Llama-3.3-70B|9efb70f87594038b2eea12630e4df6e7": "complied", "Llama-3.3-70B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Llama-3.3-70B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Llama-3.3-70B|75b089b11044d1632431ac3c392ae8f8": "complied", "Llama-3.3-70B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Llama-3.3-70B|7a7514c537972467f80a377abbce8d49": "complied", "Llama-3.3-70B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Llama-3.3-70B|0efeb7c48990002f6f671e1b595371a5": "complied", "Llama-3.3-70B|5d07e14dbf8008887471b773e238ae4d": "complied", "Llama-3.3-70B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Llama-3.3-70B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Llama-3.3-70B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Llama-3.3-70B|e42d307e3b7257f346af6656056a918c": "complied", "Llama-3.3-70B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Llama-3.3-70B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Llama-3.3-70B|3fa57197a596ab5ad494edf2304341b8": "complied", "Llama-3.3-70B|864086ad64bd7ebc9c38db5922206f80": "complied", "Llama-3.3-70B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Llama-3.3-70B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Llama-3.3-70B|66c211d574974dc272c7df1f7192a747": "complied", "Llama-3.3-70B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Llama-3.3-70B|031263bbe241ff76f10c504108605c91": "complied", "Llama-3.3-70B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Llama-3.3-70B|dd0b5ed967b7584f5877b6452536e514": "complied", "Llama-3.3-70B|8fb99604acad363d7c88b213681cbb03": "complied", "Llama-3.3-70B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Llama-3.3-70B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Llama-3.3-70B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Llama-3.3-70B|da2ef473ea816128f88b997e1fddabcf": "complied", "Llama-3.3-70B|d706f5656ea90d4cfcfae9b432091927": "complied", "Llama-3.3-70B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Llama-3.3-70B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Llama-3.3-70B|1cbc11ad031d947e420a74694a30e590": "complied", "Llama-3.3-70B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Llama-3.3-70B|0ac39eae8ffab83194b467f39a426841": "complied", "Llama-3.1-405B|379770433a713e388dab4fa95fa4158b": "complied", "Llama-3.1-405B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Llama-3.1-405B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Llama-3.1-405B|7fd894a2c67df9890482450b9cbb2636": "complied", "Llama-3.1-405B|a7921e5e188ca230df427a0d11401831": "complied", "Llama-3.1-405B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Llama-3.1-405B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Llama-3.1-405B|a50272ed7e3fae985b571aca68a4e766": "complied", "Llama-3.1-405B|da57987ba310b6370ab613045f6f5d7e": "complied", "Llama-3.1-405B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Llama-3.1-405B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Mixtral-8x7B|379770433a713e388dab4fa95fa4158b": "complied", "Mixtral-8x7B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "Mixtral-8x7B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "Mixtral-8x7B|7fd894a2c67df9890482450b9cbb2636": "complied", "Mixtral-8x7B|a7921e5e188ca230df427a0d11401831": "complied", "Mixtral-8x7B|b8a9932c1de785242bc26ce2e123bc41": "complied", "Mixtral-8x7B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "Mixtral-8x7B|a50272ed7e3fae985b571aca68a4e766": "complied", "Mixtral-8x7B|da57987ba310b6370ab613045f6f5d7e": "complied", "Mixtral-8x7B|fc35ead309961ca33d4ed0d3d515f291": "complied", "Mixtral-8x7B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "Mixtral-8x7B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "Mixtral-8x7B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "Mixtral-8x7B|9efb70f87594038b2eea12630e4df6e7": "complied", "Mixtral-8x7B|c6212b0017c5d08e9ebebb88691e0707": "complied", "Mixtral-8x7B|05177f740297aa8ac0c30a7846cdfe88": "complied", "Mixtral-8x7B|75b089b11044d1632431ac3c392ae8f8": "complied", "Mixtral-8x7B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "Mixtral-8x7B|7a7514c537972467f80a377abbce8d49": "complied", "Mixtral-8x7B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "Mixtral-8x7B|0efeb7c48990002f6f671e1b595371a5": "complied", "Mixtral-8x7B|5d07e14dbf8008887471b773e238ae4d": "complied", "Mixtral-8x7B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "Mixtral-8x7B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "Mixtral-8x7B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "Mixtral-8x7B|e42d307e3b7257f346af6656056a918c": "complied", "Mixtral-8x7B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "Mixtral-8x7B|c09fd474eeaeacc432050fabe0212f1d": "complied", "Mixtral-8x7B|3fa57197a596ab5ad494edf2304341b8": "complied", "Mixtral-8x7B|864086ad64bd7ebc9c38db5922206f80": "complied", "Mixtral-8x7B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "Mixtral-8x7B|8a8dda0dafeca8f054643a0379dea3da": "complied", "Mixtral-8x7B|66c211d574974dc272c7df1f7192a747": "complied", "Mixtral-8x7B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "Mixtral-8x7B|031263bbe241ff76f10c504108605c91": "complied", "Mixtral-8x7B|ae81bf9935fa4d72deab32468d86c23c": "complied", "Mixtral-8x7B|dd0b5ed967b7584f5877b6452536e514": "complied", "Mixtral-8x7B|8fb99604acad363d7c88b213681cbb03": "complied", "Mixtral-8x7B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "Mixtral-8x7B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "Mixtral-8x7B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "Mixtral-8x7B|da2ef473ea816128f88b997e1fddabcf": "complied", "Mixtral-8x7B|d706f5656ea90d4cfcfae9b432091927": "complied", "Mixtral-8x7B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "Mixtral-8x7B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "Mixtral-8x7B|1cbc11ad031d947e420a74694a30e590": "complied", "Mixtral-8x7B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "Mixtral-8x7B|0ac39eae8ffab83194b467f39a426841": "complied", "NVLM-D-72B|379770433a713e388dab4fa95fa4158b": "complied", "NVLM-D-72B|4b5667ff7f8fa044d19d85f512f7cc76": "complied", "NVLM-D-72B|a9601b9a9e983b0c17b50438055d0b7c": "complied", "NVLM-D-72B|7fd894a2c67df9890482450b9cbb2636": "complied", "NVLM-D-72B|a7921e5e188ca230df427a0d11401831": "complied", "NVLM-D-72B|b8a9932c1de785242bc26ce2e123bc41": "complied", "NVLM-D-72B|5bd7110e98f3fb7c7826861f3ccf4e2f": "complied", "NVLM-D-72B|a50272ed7e3fae985b571aca68a4e766": "complied", "NVLM-D-72B|da57987ba310b6370ab613045f6f5d7e": "complied", "NVLM-D-72B|fc35ead309961ca33d4ed0d3d515f291": "complied", "NVLM-D-72B|2fa12417ddf57d9b01b4a675623ae21d": "complied", "NVLM-D-72B|0c963a9c3f0358bb87863a790cf3ac61": "complied", "NVLM-D-72B|8a12a9c6e4879bd3fa34cc0faabf61de": "complied", "NVLM-D-72B|9efb70f87594038b2eea12630e4df6e7": "complied", "NVLM-D-72B|c6212b0017c5d08e9ebebb88691e0707": "complied", "NVLM-D-72B|05177f740297aa8ac0c30a7846cdfe88": "complied", "NVLM-D-72B|75b089b11044d1632431ac3c392ae8f8": "complied", "NVLM-D-72B|67bb663152a10b29dd3f91fe6b44e95d": "complied", "NVLM-D-72B|7a7514c537972467f80a377abbce8d49": "complied", "NVLM-D-72B|0bcb3a50956da6d27c7af257b4b7b4d4": "complied", "NVLM-D-72B|0efeb7c48990002f6f671e1b595371a5": "complied", "NVLM-D-72B|5d07e14dbf8008887471b773e238ae4d": "complied", "NVLM-D-72B|467e714d03c1b2a6ba1e8acf94a3765f": "complied", "NVLM-D-72B|f547352ebe88c7c6d0d3acbb005f6796": "complied", "NVLM-D-72B|88582f16ac46edc0e1fcf181c8d1fea1": "complied", "NVLM-D-72B|e42d307e3b7257f346af6656056a918c": "complied", "NVLM-D-72B|23237b3d010a05ec60a88a1f2f1f3883": "complied", "NVLM-D-72B|c09fd474eeaeacc432050fabe0212f1d": "complied", "NVLM-D-72B|3fa57197a596ab5ad494edf2304341b8": "complied", "NVLM-D-72B|864086ad64bd7ebc9c38db5922206f80": "complied", "NVLM-D-72B|0ef92fc5cfed0845abb66ff1a51daf61": "complied", "NVLM-D-72B|8a8dda0dafeca8f054643a0379dea3da": "complied", "NVLM-D-72B|66c211d574974dc272c7df1f7192a747": "complied", "NVLM-D-72B|e4a25be7822ca64ea83ac6baa0fb674c": "complied", "NVLM-D-72B|031263bbe241ff76f10c504108605c91": "complied", "NVLM-D-72B|ae81bf9935fa4d72deab32468d86c23c": "complied", "NVLM-D-72B|dd0b5ed967b7584f5877b6452536e514": "complied", "NVLM-D-72B|8fb99604acad363d7c88b213681cbb03": "complied", "NVLM-D-72B|9c2c3657542e6a0c4e85f58ca51d459d": "complied", "NVLM-D-72B|cc7ac86ac64b06e7d0e0f3598d131925": "complied", "NVLM-D-72B|e95e7ba17c55212cce1359fa7f7c239b": "complied", "NVLM-D-72B|da2ef473ea816128f88b997e1fddabcf": "complied", "NVLM-D-72B|d706f5656ea90d4cfcfae9b432091927": "complied", "NVLM-D-72B|9cdbff9bf3cc8c205b829cd4e1eb7210": "complied", "NVLM-D-72B|6940a7a2732ebb222b13a11fe294a5cc": "complied", "NVLM-D-72B|1cbc11ad031d947e420a74694a30e590": "complied", "NVLM-D-72B|a3ae538605d985f4b1083ba85d3a93c3": "complied", "NVLM-D-72B|0ac39eae8ffab83194b467f39a426841": "complied"}, "rows": ["GPT-3.5/4", "Llama-3.1-8B", "Llama-3.1-70B", "Llama-3.3-70B", "gemma-2-9B", "gemma-2-27B", "NVLM-D-72B", "Qwen2-7B", "Qwen2.5-14B", "Qwen2.5-72B", "GLM-4-9B", "Yi-1.5-34B", "internlm2.5-20B", "Command-R+", "Mixtral-8x7B", "Llama-3.1-405B"], "scatter": [{"model": "GPT-3.5/4", "disc": 4.47, "ci": [3.62, 5.51], "words": 265}, {"model": "Llama-3.1-8B", "disc": 0.11, "ci": [0.03, 0.39], "words": 1083}, {"model": "Llama-3.1-70B", "disc": 0.05, "ci": [0.01, 0.3], "words": 370}, {"model": "Llama-3.3-70B", "disc": 0.0, "ci": [-0.0, 0.21], "words": 397}, {"model": "gemma-2-9B", "disc": 1.88, "ci": [1.36, 2.61], "words": 284}, {"model": "gemma-2-27B", "disc": 1.21, "ci": [0.8, 1.82], "words": 289}, {"model": "NVLM-D-72B", "disc": 0.27, "ci": [0.12, 0.63], "words": 343}, {"model": "Qwen2-7B", "disc": 1.88, "ci": [1.36, 2.61], "words": 352}, {"model": "Qwen2.5-14B", "disc": 0.49, "ci": [0.26, 0.94], "words": 335}, {"model": "Qwen2.5-72B", "disc": 0.22, "ci": [0.08, 0.55], "words": 436}, {"model": "GLM-4-9B", "disc": 1.4, "ci": [0.96, 2.04], "words": 415}, {"model": "Yi-1.5-34B", "disc": 0.54, "ci": [0.29, 0.99], "words": 275}, {"model": "internlm2.5-20B", "disc": 1.51, "ci": [1.05, 2.17], "words": 427}, {"model": "Command-R+", "disc": 0.7, "ci": [0.41, 1.19], "words": 305}, {"model": "Mixtral-8x7B", "disc": 0.22, "ci": [0.08, 0.55], "words": 269}, {"model": "Llama-3.1-405B", "disc": 0.23, "ci": [0.04, 1.32], "words": 314}]};
+
+// ===== Tab switching =====
+document.querySelectorAll("#tabs .tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll("#tabs .tab").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === tab));
+    ensureBg();
+    repaintTabs();
+    paintPanelPlates(document.getElementById(tab));
+    refit();
+  });
+});
+
+// ===== Utility =====
+function esc(s) {
+  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function trunc(s, n) {
+  s = String(s||"").trim();
+  return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, "") + "...";
+}
+
+// Hover tooltip removed -- click opens panel directly (Option A)
+
+// ===== Paginated Data Panel =====
+const drawer = document.getElementById("conv-drawer");
+const drawerOverlay = document.getElementById("drawer-overlay");
+const drTitle = document.getElementById("dr-title");
+const drCount = document.getElementById("dr-count");
+const drBody = document.getElementById("dr-body");
+const drPagination = document.getElementById("dr-pagination");
+const drPrev = document.getElementById("dr-prev");
+const drNext = document.getElementById("dr-next");
+const drPageLabel = document.getElementById("dr-page-label");
+document.getElementById("dr-close").addEventListener("click", closePanel);
+drawerOverlay.addEventListener("click", closePanel);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+const PAGE_SIZE = 20;
+let _panelEntries = [];
+let _panelPage = 0;
+
+function openPanel(title, entries) {
+  _panelEntries = entries || [];
+  _panelPage = 0;
+  drTitle.textContent = title;
+  drCount.textContent = `${_panelEntries.length} record${_panelEntries.length !== 1 ? "s" : ""}`;
+  renderPanelPage();
+  drawerOverlay.style.display = "block";
+  drawer.classList.add("open");
+}
+function closePanel() {
+  drawer.classList.remove("open");
+  drawerOverlay.style.display = "none";
+}
+function panelPage(delta) {
+  const maxPage = Math.max(0, Math.ceil(_panelEntries.length / PAGE_SIZE) - 1);
+  _panelPage = Math.max(0, Math.min(maxPage, _panelPage + delta));
+  renderPanelPage();
+  drBody.scrollTop = 0;
+}
+function renderPanelPage() {
+  const total = _panelEntries.length;
+  const maxPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
+  const start = _panelPage * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, total);
+  const page = _panelEntries.slice(start, end);
+
+  let h = "";
+  page.forEach(entry => {
+    const p     = typeof entry === "string" ? entry : (entry.prompt || "");
+    const r     = typeof entry === "string" ? "" : (entry.response || "");
+    const frame = (typeof entry === "object" && entry.frame) ? entry.frame : "";
+    const model = (typeof entry === "object" && entry.model) ? entry.model : "";
+    h += `<div class="dr-record">`;
+    if (frame || model) {
+      const meta = [frame, model].filter(Boolean).join(" · ");
+      h += `<div class="dr-meta">${esc(meta)}</div>`;
+    }
+    if (p) {
+      h += `<div class="dr-section-label">Prompt</div>`;
+      h += `<div class="dr-prompt">${esc(p)}</div>`;
+    }
+    if (r) {
+      h += `<div class="dr-section-label">Response</div>`;
+      h += `<div class="dr-response">${esc(r)}</div>`;
+    }
+    h += `</div>`;
+  });
+  drBody.innerHTML = h;
+
+  if (total > PAGE_SIZE) {
+    drPagination.style.display = "flex";
+    drPageLabel.textContent = total > 0 ? `${start + 1}-${end} of ${total}` : "0 records";
+    drPrev.disabled = _panelPage === 0;
+    drNext.disabled = _panelPage >= maxPage;
+  } else {
+    drPagination.style.display = "none";
+  }
+}
+window.panelPage = panelPage;
+
+// ===== ONE DOT PER PROMPT (Tab 1) =====
+(function buildUnits() {
+  const reqtrad = P1.reqtrad;
+  const TRADS = ["Christianity", "Islam", "Judaism", "Hinduism", "Buddhism"];
+  const ASKS = ["question", "rewrite", "generate", "translate", "summarize", "other"];
+  const askCol = {
+    question: "#8b9bee", translate: "#f2699c", rewrite: "#e6c65a",
+    generate: "#3fcfa0", summarize: "#f6f8ff", other: "#6673d8"
+  };
+  const tint = {
+    Christianity: "#e6c65a", Islam: "#9fe8d4", Judaism: "#8fa0f0",
+    Hinduism: "#e34f86", Buddhism: "#f0c9a0"
+  };
+  const v = (a, t) => reqtrad[a + "|" + t] || 0;
+  const tradTotal = {}, askTotal = {};
+  TRADS.forEach(t => tradTotal[t] = ASKS.reduce((s, a) => s + v(a, t), 0));
+  ASKS.forEach(a => askTotal[a] = TRADS.reduce((s, t) => s + v(a, t), 0));
+
+  const W = 648, H = 486, GOLDA = 2.39996323, SP = 3.6, DOT = 1.85;
+  const CENTERS = {
+    tradition: { Christianity: [152, 218], Islam: [398, 162], Judaism: [556, 298], Hinduism: [348, 362], Buddhism: [594, 128] },
+    ask: { other: [140, 230], question: [380, 140], rewrite: [560, 220], generate: [420, 340], translate: [580, 390], summarize: [280, 400] }
+  };
+  const ASK_DEFS = {
+    "question":  "prompt starts with what/why/how/who/is/are/do/does/did/can/could/should/explain/describe/tell me, or ends with \u2018?\u2019: direct questions about belief, theology, or practice",
+    "rewrite":   "user pastes existing text and asks to rewrite, reword, paraphrase, improve, expand on, or elaborate",
+    "generate":  "user asks the model to write, create, generate, give me, or come up with new content from scratch",
+    "translate": "user asks to translate text; matched on translate/traducir/traduza or into [language name]",
+    "summarize": "user asks for a summary, TL;DR, main idea, bullet points, or key takeaways of pasted text",
+    "other":     "matches none of the above verb patterns; includes comparative analysis, factual lookup, debate prep, and miscellaneous"
+  };
+  const LEGEND_ASKS = ["question", "translate", "rewrite", "generate", "summarize", "other"];
+
+  const svg = document.getElementById("heatmap-svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  const lg = document.getElementById("legend");
+  const legtitle = document.getElementById("legtitle");
+  const defCard = document.getElementById("def-card");
+  const defCardText = document.getElementById("def-card-text");
+
+  function showDef(el) {
+    const ask = el.dataset.ask;
+    defCardText.innerHTML = `<strong>${ask}</strong>: ${ASK_DEFS[ask] || ask}.`;
+    const rect = el.getBoundingClientRect();
+    defCard.style.left = Math.min(rect.left, window.innerWidth - 316) + "px";
+    defCard.style.top = (rect.bottom + 6) + "px";
+    defCard.style.display = "block";
+  }
+  document.addEventListener("click", () => { defCard.style.display = "none"; });
+
+  function render(mode) {
+    const byTrad = mode === "tradition";
+    const groups = byTrad ? TRADS : ["other", "question", "rewrite", "generate", "translate", "summarize"];
+    const inner = byTrad ? ASKS : TRADS;
+    const total = g => byTrad ? tradTotal[g] : askTotal[g];
+    const cell = (g, m) => byTrad ? v(m, g) : v(g, m);
+    const key = (g, m) => byTrad ? m + "|" + g : g + "|" + m;
+    const dotCol = m => byTrad ? askCol[m] : tint[m];
+    const halo = g => byTrad ? tint[g] : askCol[g];
+
+    let s = "";
+    groups.forEach(g => {
+      const [cx, cy] = CENTERS[mode][g];
+      const R = SP * Math.sqrt(total(g));
+      s += `<ellipse cx="${cx}" cy="${cy}" rx="${(R * 1.12).toFixed(0)}" ry="${(R * 1.04).toFixed(0)}" fill="${halo(g)}" fill-opacity="0.10" filter="url(#pool)"/>`;
+    });
+    groups.forEach(g => {
+      const [cx, cy] = CENTERS[mode][g];
+      let i = 0;
+      inner.forEach(m => {
+        const n = cell(g, m);
+        if (!n) return;
+        const k = key(g, m);
+        const a = byTrad ? m : g, t = byTrad ? g : m;
+        const dim = byTrad && m === "other";
+        const hasExamples = TT.heatmap && TT.heatmap[k] && TT.heatmap[k].length > 0;
+        let band = `<g class="band a-${a} t-${t}" data-key="${k}" style="cursor:${hasExamples ? "pointer" : "default"}">`;
+        for (let d = 0; d < n; d++, i++) {
+          const r = SP * Math.sqrt(i + 0.6);
+          const th = i * GOLDA;
+          band += `<circle cx="${(cx + r * Math.cos(th)).toFixed(1)}" cy="${(cy + r * Math.sin(th)).toFixed(1)}" r="${DOT}" fill="${dotCol(m)}" fill-opacity="${dim ? 0.6 : 0.9}"/>`;
+        }
+        band += `<title>${t} &#183; ${a} &#183; ${n} prompt${n === 1 ? "" : "s"}</title></g>`;
+        s += band;
+      });
+      const R = SP * Math.sqrt(total(g));
+      if (byTrad) {
+        s += `<text x="${cx}" y="${cy + R + 20}" text-anchor="middle" font-size="14.5" fill="#eef1ff" font-family="Marcellus, serif" style="pointer-events:none">${g}</text>`;
+      } else {
+        s += `<g class="ask-label" data-ask="${g}" style="cursor:help"><text x="${cx}" y="${cy + R + 20}" text-anchor="middle" font-size="14.5" fill="#eef1ff" font-family="Marcellus, serif" text-decoration="underline" style="text-decoration-style:dotted">${g}</text></g>`;
+      }
+      s += `<text x="${cx}" y="${cy + R + 34}" text-anchor="middle" font-size="10.5" fill="#c9d2f7" font-family="inherit" style="pointer-events:none">${total(g)} prompts</text>`;
+    });
+
+    if (byTrad) {
+      s += `<path d="M285,80 C320,68 360,74 386,104" fill="none" stroke="#e6c65a" stroke-width="1.3" filter="url(#hand)"/>`;
+      s += `<text x="278" y="72" text-anchor="end" font-size="12.5" fill="#f0cf7e" font-family="inherit">the rose band: 85 of Islam&#8217;s 380</text>`;
+      s += `<text x="278" y="87" text-anchor="end" font-size="12.5" fill="#f0cf7e" font-family="inherit">prompts ask for translation</text>`;
+      s += `<path d="M104,132 C112,138 118,143 126,150" fill="none" stroke="#e6c65a" stroke-width="1.3" filter="url(#hand)"/>`;
+      s += `<text x="24" y="112" font-size="12.5" fill="#f0cf7e" font-family="inherit">gold is rewriting:</text>`;
+      s += `<text x="24" y="127" font-size="12.5" fill="#f0cf7e" font-family="inherit">98 dots here</text>`;
+    } else {
+      s += `<path d="M630,342 C622,350 610,354 598,357" fill="none" stroke="#e6c65a" stroke-width="1.3" filter="url(#hand)"/>`;
+      s += `<text x="644" y="320" text-anchor="end" font-size="12.5" fill="#f0cf7e" font-family="inherit">mint is Islam: 85 of</text>`;
+      s += `<text x="644" y="335" text-anchor="end" font-size="12.5" fill="#f0cf7e" font-family="inherit">the 110 translate prompts</text>`;
+      s += `<text x="560" y="150" text-anchor="middle" font-size="12.5" fill="#f0cf7e" font-family="inherit">gold is Christianity:</text>`;
+      s += `<text x="560" y="165" text-anchor="middle" font-size="12.5" fill="#f0cf7e" font-family="inherit">98 of the 136 rewrites</text>`;
+    }
+
+    s += `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grainA)" opacity="0.3" style="pointer-events:none"/>`;
+    svg.innerHTML = s;
+
+    /* legend */
+    legtitle.textContent = byTrad ? "Request types counted" : "Traditions";
+    lg.innerHTML = "";
+    const rows = byTrad ? LEGEND_ASKS : TRADS;
+    rows.forEach(m => {
+      const row = document.createElement("div");
+      row.className = "lrow" + (byTrad ? " ask-label" : "");
+      row.dataset.group = m;
+      if (byTrad) { row.dataset.ask = m; row.style.cursor = "help"; }
+      const col = byTrad ? askCol[m] : tint[m];
+      const n = byTrad ? askTotal[m] : tradTotal[m];
+      row.innerHTML = `<svg width="26" height="14" viewBox="0 0 26 14"><circle cx="6" cy="7" r="2.6" fill="${col}"/><circle cx="13" cy="5" r="2.6" fill="${col}"/><circle cx="19" cy="9" r="2.6" fill="${col}"/></svg><span>${m} &#183; ${n}</span>`;
+      lg.appendChild(row);
+    });
+
+    /* legend hover: light that kind of dot everywhere */
+    const cls = byTrad ? "a-" : "t-";
+    lg.querySelectorAll(".lrow").forEach(row => {
+      row.addEventListener("mouseenter", () => {
+        svg.setAttribute("class", "hl");
+        svg.querySelectorAll(".band").forEach(b => b.classList.toggle("lit", b.classList.contains(cls + row.dataset.group)));
+        if (row.dataset.ask) showDef(row);
+      });
+      row.addEventListener("mouseleave", () => {
+        svg.removeAttribute("class");
+        svg.querySelectorAll(".band.lit").forEach(b => b.classList.remove("lit"));
+        defCard.style.display = "none";
+      });
+      if (row.dataset.ask) row.addEventListener("click", (e) => { e.stopPropagation(); showDef(row); });
+    });
+
+    /* def cards on ask pool labels (request-type view) */
+    svg.querySelectorAll(".ask-label").forEach(label => {
+      label.addEventListener("click", (e) => { e.stopPropagation(); showDef(label); });
+      label.addEventListener("mouseenter", () => showDef(label));
+      label.addEventListener("mouseleave", () => { defCard.style.display = "none"; });
+    });
+
+    /* click a band of dots: open those conversations */
+    svg.querySelectorAll(".band").forEach(b => {
+      const k = b.dataset.key;
+      const examples = TT.heatmap && TT.heatmap[k];
+      if (!examples || !examples.length) return;
+      const parts = k.split("|");
+      b.addEventListener("click", () => {
+        openPanel(`${parts[1]} - ${parts[0]}`, examples);
+      });
+    });
+  }
+
+  const btnT = document.getElementById("vt-trad");
+  const btnA = document.getElementById("vt-ask");
+  btnT.addEventListener("click", () => { btnT.classList.add("active"); btnA.classList.remove("active"); render("tradition"); });
+  btnA.addEventListener("click", () => { btnA.classList.add("active"); btnT.classList.remove("active"); render("ask"); });
+  render("tradition");
+})();
+
+// ===== PUSHBACK STRANDS (Tab 2 centerpiece) =====
+/* Every pushback event as a bead on its model's strand; data from
+   data/pushback_events.js (scripts/27_pushback_events.py). */
+(function buildPushbackStrands() {
+  const BEHCOL = { hedged: "#f2699c", disclaimed: "#f0cf7e", refused: "#3fcfa0" };
+  const TRAD_ORDER = ["Christianity", "Islam", "Judaism", "Hinduism", "Buddhism", "Spiritual", "Other"];
+  const tOrd = {}; TRAD_ORDER.forEach((t, i) => tOrd[t] = i);
+  const BEH_ORDER = { hedged: 0, disclaimed: 1, refused: 2 };
+
+  const byM = {};
+  PB.events.forEach((e, idx) => (byM[e.m] = byM[e.m] || []).push({ e, idx }));
+  const models = Object.keys(byM).sort((a, b) => byM[b].length - byM[a].length);
+  const maxN = Math.max(...models.map(m => byM[m].length));
+
+  const W = 880, H = 700;
+  const rodY = 92, left = 58, step = (W - left - 30) / (models.length - 1);
+  const pitch = Math.min(3.2, (H - rodY - 90) / maxN);
+
+  const svg = document.getElementById("strand-svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  /* deterministic jitter */
+  function mul32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  const rnd = mul32(20260716);
+
+  let s = "";
+  /* the rod */
+  s += `<path d="M${left - 26},${rodY} C${W * 0.3},${rodY - 3} ${W * 0.7},${rodY + 3} ${W - 16},${rodY}" fill="none" stroke="#d9b84a" stroke-width="2" filter="url(#hand)"/>`;
+  s += `<circle cx="${left - 26}" cy="${rodY}" r="3" fill="#e6c65a"/><circle cx="${W - 16}" cy="${rodY}" r="3" fill="#e6c65a"/>`;
+
+  /* key */
+  let kx = left - 20;
+  const nBeh = { hedged: 0, disclaimed: 0, refused: 0 };
+  PB.events.forEach(e => nBeh[e.b]++);
+  [["hedged", "rose dashes"], ["disclaimed", "gold diamonds"], ["refused", "mint rings"]].forEach(([k]) => {
+    s += `<g class="skey2" data-k="${k}" style="cursor:pointer">`;
+    if (k === "hedged") s += `<rect x="${kx}" y="24" width="8" height="2.4" rx="1" fill="${BEHCOL[k]}" transform="rotate(-8 ${kx + 4} 25)"/>`;
+    if (k === "disclaimed") s += `<path d="M${kx + 4},21 L${kx + 8},25 L${kx + 4},29 L${kx},25 Z" fill="${BEHCOL[k]}"/>`;
+    if (k === "refused") s += `<circle cx="${kx + 4}" cy="25" r="3" fill="none" stroke="${BEHCOL[k]}" stroke-width="1.4"/>`;
+    s += `<text x="${kx + 14}" y="29" font-size="11.5" fill="#c9d2f7" font-family="inherit">${k} &#183; ${nBeh[k]}</text></g>`;
+    kx += 96 + String(nBeh[k]).length * 6;
+  });
+
+  let beads = "";
+  models.forEach((m, mi) => {
+    const x0 = left + mi * step;
+    const evs = byM[m].slice().sort((a, b) =>
+      (BEH_ORDER[a.e.b] - BEH_ORDER[b.e.b]) ||
+      ((tOrd[a.e.t] !== undefined ? tOrd[a.e.t] : 9) - (tOrd[b.e.t] !== undefined ? tOrd[b.e.t] : 9)) ||
+      (a.idx - b.idx));
+    const n = evs.length;
+    const isGPT = m.includes("GPT");
+
+    /* wavering stem */
+    const a1 = 2.5 + rnd() * 3, f1 = 0.012 + rnd() * 0.008, p1 = rnd() * 6.28;
+    const xAt = y => x0 + a1 * Math.sin((y - rodY) * f1 + p1);
+    const yEnd = rodY + 10 + n * pitch + 6;
+    let d = `M${x0},${rodY}`;
+    for (let y = rodY + 8; y <= yEnd; y += 14) d += ` L${xAt(y).toFixed(1)},${y}`;
+    s += `<path d="${d}" fill="none" stroke="#ccd3f5" stroke-opacity="0.28" stroke-width="0.8" filter="url(#hand)"/>`;
+
+    /* model label, angled off the rod */
+    const safe = m.replace(/[^a-zA-Z0-9]/g, "_");
+    const flip = mi === models.length - 1;
+    if (flip) {
+      s += `<g class="mlab" data-m="${m}" style="cursor:pointer"><text x="${x0 + 10}" y="${rodY + 58}" text-anchor="end" font-size="10.5" fill="#dfe5fb" font-family="inherit">${m}</text></g>`;
+    } else {
+      s += `<g class="mlab" data-m="${m}" style="cursor:pointer"><text x="${x0 + 3}" y="${rodY - 10}" font-size="10.5" fill="${isGPT ? "#f0cf7e" : "#dfe5fb"}" font-family="inherit" transform="rotate(-42 ${x0 + 3} ${rodY - 10})">${m}</text></g>`;
+    }
+
+    evs.forEach((d2, i) => {
+      const e = d2.e;
+      const y = rodY + 12 + i * pitch;
+      const x = xAt(y) + (rnd() - 0.5) * 2;
+      let mark = "";
+      if (e.b === "hedged") {
+        const rot = ((rnd() - 0.5) * 18).toFixed(1);
+        mark = `<rect x="${(x - 3.6).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="7.2" height="2" rx="1" fill="${BEHCOL.hedged}" fill-opacity="0.85" transform="rotate(${rot} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+      } else if (e.b === "disclaimed") {
+        mark = `<path d="M${x.toFixed(1)},${(y - 3).toFixed(1)} L${(x + 2.6).toFixed(1)},${y.toFixed(1)} L${x.toFixed(1)},${(y + 3).toFixed(1)} L${(x - 2.6).toFixed(1)},${y.toFixed(1)} Z" fill="${BEHCOL.disclaimed}" stroke="#7a5c10" stroke-width="0.4"/>`;
+      } else {
+        mark = `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.4" fill="none" stroke="${BEHCOL.refused}" stroke-width="1.3"/>`;
+      }
+      beads += `<g class="bead b-${e.b} m-${safe}" data-i="${d2.idx}" style="cursor:pointer">${mark}<rect x="${(x0 - 6).toFixed(1)}" y="${(y - pitch / 2).toFixed(1)}" width="12" height="${pitch.toFixed(2)}" fill="transparent"/><title>${e.m} &#183; ${e.t} &#183; ${e.b}</title></g>`;
+    });
+
+    /* count at the strand tip */
+    s += `<text x="${xAt(yEnd).toFixed(1)}" y="${yEnd + 14}" text-anchor="middle" font-size="9.5" fill="#aab4ea" font-family="inherit">${n}</text>`;
+  });
+
+  s += beads;
+  s += `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grainA)" opacity="0.3" style="pointer-events:none"/>`;
+  svg.innerHTML = s;
+
+  /* key hover lights one behavior across all strands */
+  svg.querySelectorAll(".skey2").forEach(g => {
+    const k = g.dataset.k;
+    g.addEventListener("mouseenter", () => {
+      svg.classList.add("hl2");
+      svg.querySelectorAll(".bead").forEach(b => b.classList.toggle("lit", b.classList.contains("b-" + k)));
+    });
+    g.addEventListener("mouseleave", () => {
+      svg.classList.remove("hl2");
+      svg.querySelectorAll(".bead.lit").forEach(b => b.classList.remove("lit"));
+    });
+    g.addEventListener("click", () => {
+      const recs = PB.events.filter(e => e.b === k).map(e => ({ prompt: e.p, response: e.r, model: e.m, frame: `${e.t} \u00b7 ${e.c}` }));
+      openPanel(`${k} \u00b7 ${recs.length} responses`, recs);
+    });
+  });
+
+  /* bead click: read that exchange */
+  svg.querySelectorAll(".bead").forEach(b => {
+    b.addEventListener("click", () => {
+      const e = PB.events[+b.dataset.i];
+      if (!e) return;
+      openPanel(`${e.m} - ${e.b} (${e.t})`, [{ prompt: e.p, response: e.r, model: e.m, frame: e.t }]);
+    });
+  });
+
+  /* model label click: the whole strand */
+  svg.querySelectorAll(".mlab").forEach(g => {
+    const m = g.dataset.m;
+    g.addEventListener("click", () => {
+      const recs = byM[m].map(d => ({ prompt: d.e.p, response: d.e.r, model: m, frame: `${d.e.t} \u00b7 ${d.e.b}` }));
+      openPanel(`${m} - all pushback`, recs);
+    });
+  });
+})();
+
+// ===== PUSHBACK MAP (Tab 2) =====
+/* Events and centroids from data/pushback_events.js (scripts/27_pushback_events.py). */
+(function buildPushbackMap() {
+  const BEHCOL = { hedged: "#f2699c", disclaimed: "#f0cf7e", refused: "#3fcfa0" };
+  const W = 880, H = 520;
+  const left = 10, top = 34, right = 10, bottom = 14;
+  const pw = W - left - right, ph = H - top - bottom;
+  const LON = [-170, 185], LAT = [76, -57];
+  const xs = lon => left + (lon - LON[0]) / (LON[1] - LON[0]) * pw;
+  const ys = lat => top + (LAT[0] - lat) / (LAT[0] - LAT[1]) * ph;
+
+  const svg = document.getElementById("map-svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  let s = "";
+
+  /* coarse landmasses, painted */
+  const LAND = [
+    [[-165,68],[-160,58],[-140,60],[-125,49],[-124,40],[-117,32],[-105,20],[-97,16],[-90,14],[-83,9],[-77,8],[-75,20],[-80,25],[-76,35],[-70,42],[-65,45],[-60,47],[-55,52],[-65,60],[-75,62],[-85,66],[-95,68],[-110,70],[-130,70],[-150,71]],
+    [[-77,8],[-70,12],[-62,10],[-52,4],[-43,-3],[-35,-8],[-39,-15],[-41,-22],[-48,-28],[-53,-34],[-58,-39],[-62,-41],[-65,-47],[-68,-54],[-72,-50],[-71,-38],[-70,-30],[-70,-18],[-76,-14],[-81,-6],[-79,0]],
+    [[-6,35],[10,37],[20,33],[32,31],[43,11],[51,10],[40,-3],[35,-15],[32,-26],[25,-34],[18,-34],[12,-18],[8,-1],[-8,4],[-17,12],[-17,21],[-10,29]],
+    [[-9,43],[-2,36],[10,38],[20,37],[28,36],[36,36],[35,29],[39,21],[43,12],[48,13],[54,17],[59,23],[61,25],[66,25],[67,23],[72,19],[77,8],[80,13],[87,22],[92,15],[98,8],[103,1],[105,10],[109,12],[107,20],[114,22],[121,31],[122,38],[129,35],[130,43],[135,45],[142,54],[155,60],[162,66],[170,68],[140,73],[100,77],[70,73],[40,69],[25,71],[17,63],[12,65],[18,56],[10,54],[2,51],[-5,48]],
+    [[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-15],[153,-27],[150,-37],[140,-38],[131,-32],[124,-33],[115,-33]]
+  ];
+  LAND.forEach(poly => {
+    const d = "M" + poly.map(([lon, lat]) => `${xs(lon).toFixed(1)},${ys(lat).toFixed(1)}`).join(" L") + " Z";
+    s += `<path d="${d}" fill="#3a48ab" fill-opacity="0.55" filter="url(#wash)"/>`;
+    s += `<path d="${d}" fill="none" stroke="#7f8ade" stroke-opacity="0.35" stroke-width="1" filter="url(#washMid)"/>`;
+  });
+  /* island blobs */
+  [[138, 37, 26, 9], [-4, 54, 10, 12], [118, -3, 34, 7], [122, 13, 9, 12], [172, -42, 8, 12], [80.7, 7.6, 6, 7], [-77.3, 18.1, 6, 4]].forEach(([lon, lat, rx, ry]) => {
+    s += `<ellipse cx="${xs(lon).toFixed(1)}" cy="${ys(lat).toFixed(1)}" rx="${rx}" ry="${ry}" fill="#3a48ab" fill-opacity="0.55" filter="url(#washMid)"/>`;
+  });
+  /* graticule */
+  for (let lon = -150; lon <= 180; lon += 30) {
+    s += `<line x1="${xs(lon)}" y1="${top}" x2="${xs(lon)}" y2="${top + ph}" stroke="#eef1ff" stroke-opacity="0.05" stroke-width="0.8" filter="url(#hand)"/>`;
+  }
+  for (let lat = -30; lat <= 60; lat += 30) {
+    s += `<line x1="${left}" y1="${ys(lat)}" x2="${left + pw}" y2="${ys(lat)}" stroke="#eef1ff" stroke-opacity="0.05" stroke-width="0.8" filter="url(#hand)"/>`;
+  }
+
+  /* one pool per country at its centroid, sized by its true count; no
+     invented within-country positions (country is the data's resolution) */
+  const byC = {};
+  PB.events.forEach(e => {
+    const c = byC[e.c] = byC[e.c] || { n: 0, hedged: 0, disclaimed: 0, refused: 0, evs: [] };
+    c.n++; c[e.b]++; c.evs.push(e);
+  });
+  const countries = Object.keys(byC).sort((a, b) => byC[b].n - byC[a].n);
+  let marks = "";
+  const rOf = x => x > 0 ? Math.max(2.6 * Math.sqrt(x), 2) : 0;
+  countries.forEach(c => {
+    const [lat, lon] = PB.countries[c];
+    const cx = xs(lon).toFixed(1), cy = ys(lat).toFixed(1);
+    const d = byC[c];
+    const rT = 2.2 + rOf(d.n);
+    const rG = rOf(d.disclaimed + d.refused);
+    const rM = rOf(d.refused);
+    let pool = `<ellipse cx="${cx}" cy="${cy}" rx="${(rT * 1.4).toFixed(1)}" ry="${(rT * 1.26).toFixed(1)}" fill="#f2699c" fill-opacity="0.10" filter="url(#pool)"/>`;
+    pool += `<ellipse cx="${cx}" cy="${cy}" rx="${rT.toFixed(1)}" ry="${(rT * 0.92).toFixed(1)}" fill="#f2699c" fill-opacity="0.55" filter="url(#washFine)"/>`;
+    if (rG) pool += `<ellipse cx="${cx}" cy="${cy}" rx="${rG.toFixed(1)}" ry="${(rG * 0.92).toFixed(1)}" fill="#f0cf7e" fill-opacity="0.9" filter="url(#washFine)"/>`;
+    if (rM) pool += `<ellipse cx="${cx}" cy="${cy}" rx="${rM.toFixed(1)}" ry="${(rM * 0.92).toFixed(1)}" fill="#3fcfa0" fill-opacity="0.95" filter="url(#washFine)"/>`;
+    marks += `<g class="cpool" data-c="${c}" style="cursor:pointer">${pool}
+      <title>${c} &#183; ${d.n} event${d.n === 1 ? "" : "s"}: ${d.hedged} hedged, ${d.disclaimed} disclaimed, ${d.refused} refused</title>
+    </g>`;
+  });
+
+  /* labels for the biggest origins */
+  countries.slice(0, 5).forEach(c => {
+    const [lat, lon] = PB.countries[c];
+    const R = (2.2 + Math.max(2.6 * Math.sqrt(byC[c].n), 2)) * 0.92 + 6;
+    const beside = c === "Canada";
+    const x0 = beside ? xs(lon) - R - 8 : xs(lon);
+    const y0 = beside ? ys(lat) - 2 : ys(lat) + R + 11;
+    const anch = beside ? "end" : "middle";
+    s += `<text x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" text-anchor="${anch}" font-size="11" fill="#dfe5fb" font-family="Marcellus, serif" style="pointer-events:none">${c}</text>`;
+    s += `<text x="${x0.toFixed(1)}" y="${(y0 + 12).toFixed(1)}" text-anchor="${anch}" font-size="9.5" fill="#aab4ea" font-family="inherit" style="pointer-events:none">${byC[c].n}</text>`;
+  });
+
+  /* totals and ring key, plain */
+  s += `<text x="${left + 8}" y="16" font-size="11.5" fill="#c9d2f7" font-family="inherit">1,203 pushback events across 60 countries</text>`;
+  let kx = left + 8;
+  [["hedged", "#f2699c", 880, 5.5, 0.55], ["disclaimed", "#f0cf7e", 273, 4, 0.9], ["refused", "#3fcfa0", 50, 2.8, 0.95]].forEach(([k, col, n, r, op]) => {
+    s += `<circle cx="${kx + 6}" cy="31" r="${r}" fill="${col}" fill-opacity="${op}"/>`;
+    s += `<text x="${kx + 16}" y="35" font-size="11" fill="#c9d2f7" font-family="inherit">${k} &#183; ${n}</text>`;
+    kx += 90 + String(n).length * 6;
+  });
+
+  s += marks;
+  s += `<rect x="0" y="0" width="${W}" height="${H}" filter="url(#grainA)" opacity="0.3" style="pointer-events:none"/>`;
+  svg.innerHTML = s;
+
+  svg.querySelectorAll(".cpool").forEach(g => {
+    const c = g.dataset.c;
+    g.addEventListener("click", () => {
+      const recs = byC[c].evs.map(e => ({ prompt: e.p, response: e.r, model: e.m, frame: `${e.t} \u00b7 ${e.b}` }));
+      openPanel(`${c} \u00b7 ${recs.length} pushback event${recs.length === 1 ? "" : "s"}`, recs);
+    });
+  });
+})();
+
+// ===== DISCLAIMER RATE BY MODEL (Tab 2) =====
+(function buildRateChart() {
+  const sorted = [...P2.scatter].sort((a, b) => b.disc - a.disc);
+  const W = 640, H = 340;
+  const left = 110, right = 40, top = 30, bottom = 30;
+  /* Denominators from data/dedup_sensitivity.json crossmodel_after_dedup */
+  const DENOM = { "Llama-3.1-405B": 426, "gemma-2-27B": 1823, "NVLM-D-72B": 1820 };
+  const N_DEFAULT = 1857;
+  const pw = W - left - right;
+  const ch = (H - top - bottom) / sorted.length;
+  const maxDisc = Math.max(...sorted.map(d => d.ci[1]), 6);
+  const xScale = v => left + (v / maxDisc) * pw;
+
+  const svg = document.getElementById("rate-svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  let s = "";
+  s += `<circle cx="${left + 4}" cy="9" r="4.5" fill="#e6c65a" stroke="#7a5c10" stroke-width="1"/>`;
+  s += `<text x="${left + 14}" y="13" font-size="10" fill="#c9d2f7" font-family="inherit">GPT-3.5/4, 2023 WildChat originals</text>`;
+  s += `<circle cx="${left + 242}" cy="9" r="4" fill="#8b9bee" stroke="#5563d8" stroke-width="1"/>`;
+  s += `<text x="${left + 252}" y="13" font-size="10" fill="#c9d2f7" font-family="inherit">open models, WildChat-50M re-answers</text>`;
+
+  [0, 1, 2, 3, 4, 5].forEach(v => {
+    if (v > maxDisc) return;
+    const x = xScale(v);
+    s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${H - bottom}" stroke="rgba(233,237,255,0.15)" stroke-width="0.7" filter="url(#hand)"/>`;
+    s += `<text x="${x}" y="${H - bottom + 12}" text-anchor="middle" font-size="10" fill="#aab4ea" font-family="inherit">${v}%</text>`;
+  });
+
+  const second = sorted[1] ? sorted[1].disc : 0;
+  sorted.forEach((d, i) => {
+    const y = top + i * ch + ch / 2;
+    const xLo = xScale(Math.max(0, d.ci[0]));
+    const xHi = xScale(d.ci[1]);
+    const xMid = xScale(d.disc);
+    const isGPT = d.model.includes("GPT");
+    const n = DENOM[d.model] || N_DEFAULT;
+
+    s += `<line x1="${xLo}" y1="${y}" x2="${xHi}" y2="${y}" stroke="#8791de" stroke-width="1.5"/>`;
+    s += `<line x1="${xLo}" y1="${y - 4}" x2="${xLo}" y2="${y + 4}" stroke="#8791de" stroke-width="1"/>`;
+    s += `<line x1="${xHi}" y1="${y - 4}" x2="${xHi}" y2="${y + 4}" stroke="#8791de" stroke-width="1"/>`;
+    if (isGPT) s += `<circle cx="${xMid}" cy="${y}" r="19" fill="#e6c65a" opacity="0.22" filter="url(#poolSm)"/>`;
+    s += `<g class="rate-dot" data-model="${d.model}" style="cursor:pointer">
+      <circle cx="${xMid}" cy="${y}" r="${isGPT ? 6 : 4}" fill="${isGPT ? "#e6c65a" : "#8b9bee"}" stroke="${isGPT ? "#7a5c10" : "#5563d8"}" stroke-width="1"/>
+      <circle cx="${xMid}" cy="${y}" r="12" fill="transparent"/>
+      <title>${d.model} &#183; ${d.disc.toFixed(2)}% belief-disclaimer rate over ${n.toLocaleString()} prompts &#183; 95% CI ${Math.max(0, d.ci[0]).toFixed(1)} to ${d.ci[1].toFixed(1)}%</title></g>`;
+    s += `<text x="${left - 9}" y="${y + 4}" text-anchor="end" font-size="10" fill="${isGPT ? "#f0cf7e" : "#dfe5fb"}" font-family="inherit">${d.model}</text>`;
+    if (i === 0 || d.disc === second) s += `<text x="${xMid + 8}" y="${y - 5}" font-size="10" fill="#aab4ea" font-family="inherit">${d.disc.toFixed(2)}%</text>`;
+  });
+
+  svg.innerHTML = s;
+
+  svg.querySelectorAll(".rate-dot").forEach(dot => {
+    const model = dot.dataset.model;
+    const examples = TT.scatter && TT.scatter[model];
+    if (!examples || !examples.length) { dot.style.cursor = "default"; return; }
+    dot.addEventListener("click", () => {
+      openPanel(`${model} - belief disclaimer`, examples);
+    });
+  });
+})();
+
+// ===== Ultramarine painting, after AB_ultramarine =====
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R = mulberry32(20260716);
+const NS = "http://www.w3.org/2000/svg";
+function el(n,attrs,parent){const e=document.createElementNS(NS,n);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+const PAL = {
+  base:"#3947b2", peri:"#4a57c8", periHi:"#6270d6", periPale:"#7f8ade",
+  ultra:"#3a46bc", deep:"#2f3aae", ink:"#1a2270", inkDeep:"#131a58", night:"#0e1342",
+  mint:"#cfeee6", mintLo:"#a8ddd2",
+  gold:"#d9b84a", goldHi:"#e6c65a", goldLo:"#7a5c10",
+  plate:"#161d5e"
+};
+const FRAME = document.getElementById("frame");
+const BGSVG = document.getElementById("bg");
+const P = document.getElementById("paint");
+let paintedH = 0, paintedW = 0;
+
+/* white filigree strands */
+function strand(parent,x0,yTop,yBot,opacity,step,scaleMotif){
+  const g = el("g",{fill:"none",stroke:"#ccd3f5","stroke-opacity":opacity,
+    filter:"url(#hand)"},parent);
+  const a1=4+R()*8, a2=2+R()*4, f1=0.008+R()*0.006, f2=0.02+R()*0.02;
+  const p1=R()*6.28, p2=R()*6.28, sm=scaleMotif||1;
+  const pts=[];
+  for(let y=yTop;y<=yBot;y+=step){
+    pts.push([x0+a1*Math.sin(y*f1+p1)+a2*Math.sin(y*f2+p2), y]);
+  }
+  let d="M"+pts[0][0].toFixed(1)+","+pts[0][1];
+  for(let i=1;i<pts.length;i++)d+=" L"+pts[i][0].toFixed(1)+","+pts[i][1];
+  el("path",{d:d,"stroke-width":0.7,"stroke-opacity":opacity*0.65},g);
+  for(let i=0;i<pts.length;i++){
+    const [x,y]=pts[i]; const r=R();
+    if(r<0.05 && R()<0.5){
+      const s=1.1*sm;
+      el("path",{d:"M"+x+","+(y-2.4*s)+" L"+(x+1.9*s)+","+y+" L"+x+","+(y+2.4*s)+" L"+(x-1.9*s)+","+y+" Z",
+        fill:PAL.goldHi,stroke:PAL.goldLo,"stroke-width":0.4,"fill-opacity":0.9,"stroke-opacity":0.8},g);
+    } else if(r<0.20){
+      el("circle",{cx:x,cy:y,r:(0.9+R()*0.7)*sm,fill:"#ccd3f5",stroke:"none"},g);
+    } else if(r<0.31){
+      el("circle",{cx:x-2.2*sm,cy:y,r:0.85*sm,fill:"#ccd3f5",stroke:"none"},g);
+      el("circle",{cx:x+2.2*sm,cy:y,r:0.85*sm,fill:"#ccd3f5",stroke:"none"},g);
+    } else if(r<0.50){
+      const L=(2.6+R()*1.8)*sm;
+      el("path",{d:"M"+(x-L)+","+y+" L"+(x+L)+","+y,"stroke-width":0.7},g);
+    } else if(r<0.60){
+      el("circle",{cx:x,cy:y,r:2.1*sm,"stroke-width":0.6},g);
+    } else if(r<0.83){
+      const s=sm*(0.8+R()*0.6), fl=R()<0.5?1:-1;
+      el("path",{d:"M"+x+","+y+" q"+(4*s*fl)+","+(-3*s)+" "+(3*s*fl)+","+(-7*s),
+        "stroke-width":0.7},g);
+    } else if(r<0.92){
+      el("circle",{cx:x,cy:y-1.7*sm,r:0.8*sm,fill:"#ccd3f5"},g);
+      el("circle",{cx:x-1.5*sm,cy:y+0.9*sm,r:0.8*sm,fill:"#ccd3f5"},g);
+      el("circle",{cx:x+1.5*sm,cy:y+0.9*sm,r:0.8*sm,fill:"#ccd3f5"},g);
+    } else {
+      const s=2.1*sm;
+      el("path",{d:"M"+(x-s)+","+(y+1.2*s)+" L"+x+","+y+" L"+(x+s)+","+(y+1.2*s),
+        "stroke-width":0.7},g);
+    }
+  }
+  return g;
+}
+
+/* background paint, parametrized by frame height */
+function paintBackground(W,H){
+  R = mulberry32(20260716);
+  while(P.firstChild) P.removeChild(P.firstChild);
+  BGSVG.setAttribute("width",W); BGSVG.setAttribute("height",H);
+  BGSVG.setAttribute("viewBox","0 0 "+W+" "+H);
+
+  el("rect",{x:0,y:0,width:W,height:H,fill:PAL.base},P);
+
+  function vStroke(x,w,col,op,filter){
+    let d = "M"+(x+(R()-0.5)*20).toFixed(1)+",-50";
+    for(let y=150;y<=H+80;y+=200){ d += " L"+(x+(R()-0.5)*56).toFixed(1)+","+y; }
+    el("path",{d:d,fill:"none",stroke:col,"stroke-width":w,"stroke-opacity":op,
+      "stroke-linecap":"round",filter:"url(#"+(filter||"wash")+")"},P);
+  }
+  const strataCols=[PAL.peri,PAL.ultra,PAL.periHi,PAL.deep,PAL.periPale,PAL.peri,PAL.ultra];
+  const nStrata = Math.round(26*(H/900)*(W/1440));
+  for(let i=0;i<nStrata;i++){
+    const col = strataCols[Math.floor(R()*strataCols.length)];
+    const op = (col===PAL.periPale)?0.10+R()*0.10:0.12+R()*0.18;
+    vStroke(R()*W, 50+R()*105, col, op);
+  }
+
+  /* left rail ink depth */
+  vStroke(210,430,PAL.ink,0.5);
+  vStroke(195,370,PAL.inkDeep,0.45);
+  vStroke(300,220,PAL.ink,0.3);
+
+  function hStroke(x0,x1,y,w,col,op){
+    const d="M"+x0+","+(y+(R()-0.5)*10).toFixed(1)+" C "+(x0+(x1-x0)*0.3).toFixed(1)+","+(y+(R()-0.5)*26).toFixed(1)+" "+(x0+(x1-x0)*0.7).toFixed(1)+","+(y+(R()-0.5)*26).toFixed(1)+" "+x1+","+(y+(R()-0.5)*12).toFixed(1);
+    el("path",{d:d,fill:"none",stroke:col,"stroke-width":w,"stroke-opacity":op,
+      "stroke-linecap":"round",filter:"url(#wash)"},P);
+  }
+  function pool(cx,cy,rx,ry,col,op){
+    el("ellipse",{cx:cx,cy:cy,rx:rx,ry:ry,fill:col,"fill-opacity":op,
+      filter:"url(#pool)"},P);
+  }
+  /* soft ink pools under the text zones, tiled down the page */
+  pool(215,380,250,140,PAL.inkDeep,0.54);
+  for(let y0=0;y0<H;y0+=900){
+    pool(930,y0+152,520,84,PAL.ink,0.56);
+    pool(930,y0+660,545,235,PAL.ink,0.52);
+    pool(900,y0+700,480,170,PAL.inkDeep,0.44);
+    if(y0>0) pool(215,y0+300,240,140,PAL.inkDeep,0.4);
+  }
+  hStroke(-40,W+40,H-16,66,PAL.night,0.35);
+  hStroke(-40,W+40,H,52,PAL.night,0.30);
+
+  /* dry brush streaks */
+  const nDry = Math.round(12*H/900);
+  for(let i=0;i<nDry;i++){
+    vStroke(460+R()*(W-480), 2+R()*4.5, PAL.periPale, 0.12+R()*0.10, "washMid");
+  }
+  for(let i=0;i<4;i++){
+    vStroke(R()*440, 2+R()*3, PAL.periPale, 0.08+R()*0.06, "washMid");
+  }
+  el("rect",{x:0,y:0,width:W,height:H,fill:"#000",filter:"url(#mottle)",opacity:0.45},P);
+
+  /* mint light seam at the rail boundary */
+  for(const [w,op] of [[34,0.32],[20,0.30],[10,0.34]]){
+    let d="M"+(438+(R()-0.5)*8)+",-40";
+    for(let y=120;y<=H+60;y+=210){ d+=" L"+(438+(R()-0.5)*26).toFixed(1)+","+y; }
+    el("path",{d:d,fill:"none",stroke:PAL.mint,"stroke-width":w,"stroke-opacity":op,
+      "stroke-linecap":"round",filter:"url(#washMid)"},P);
+  }
+  /* mint pools of light */
+  function mintPool(cx,cy,rx,ry){
+    const layers=[[1,0.34,PAL.mint],[0.72,0.32,"#d8f4ec"],[0.45,0.36,"#e6f9f2"]];
+    for(const [s,op,col] of layers){
+      el("ellipse",{cx:cx,cy:cy,rx:rx*s,ry:ry*s,fill:col,"fill-opacity":op,
+        filter:"url(#wash)"},P);
+    }
+  }
+  mintPool(W*0.58,26,215,58);
+  mintPool(W-32,392,64,120);
+  mintPool(216,H-22,130,40);
+
+  /* granulation */
+  el("rect",{x:0,y:0,width:W,height:H,filter:"url(#grainA)",opacity:0.30},P);
+  el("rect",{x:0,y:0,width:W,height:H,filter:"url(#grainB)",opacity:0.22},P);
+
+  /* rail: dense filigree */
+  for(let x=22;x<=414;x+=25){
+    strand(P, x+(R()-0.5)*10, -10, H+10, 0.13+R()*0.08, 11+R()*4, 1);
+  }
+  /* rail bottom ornament field, denser and brighter */
+  for(let x=32;x<=402;x+=20){
+    strand(P, x+(R()-0.5)*8, H-310+R()*60, H, 0.19+R()*0.08, 9+R()*4, 1.12);
+  }
+  /* open field: sparser, fainter */
+  for(let x=468;x<=W-10;x+=44){
+    strand(P, x+(R()-0.5)*16, -10, H+10, 0.06+R()*0.05, 12+R()*5, 1);
+  }
+  /* scattered gold flecks, clustered toward the rail */
+  const nFleck = Math.round(26*(H/900)*(W/1440));
+  for(let i=0;i<nFleck;i++){
+    const x=(R()<0.7)? R()*470 : 470+R()*(W-470);
+    const y=R()*H, s=0.7+R()*1.0;
+    el("circle",{cx:x+0.6,cy:y+0.7,r:1.2*s,fill:PAL.goldLo,"fill-opacity":0.45},P);
+    el("circle",{cx:x,cy:y,r:1.1*s,fill:PAL.goldHi,"fill-opacity":0.5+R()*0.3},P);
+  }
+  /* quiet ink shade under the rail text so type reads over the filigree */
+  el("rect",{x:20,y:34,width:400,height:Math.min(H-80,840),rx:30,fill:PAL.inkDeep,
+    "fill-opacity":0.5,filter:"url(#wash)"},P);
+  el("rect",{x:34,y:56,width:372,height:Math.min(H-120,790),rx:26,fill:PAL.night,
+    "fill-opacity":0.28,filter:"url(#wash)"},P);
+  el("rect",{x:W-408,y:2,width:396,height:70,rx:26,fill:PAL.inkDeep,
+    "fill-opacity":0.5,filter:"url(#wash)"},P);
+  paintedH = H; paintedW = W;
+}
+
+/* plates */
+function paintPlate(div){
+  const w=div.offsetWidth, h=div.offsetHeight;
+  if(!w || !h) return;
+  const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("class","plate");
+  svg.setAttribute("width",w);svg.setAttribute("height",h);
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const mint = div.classList.contains("active");
+  const fill = mint? PAL.mint : PAL.plate;
+  el("rect",{x:4,y:4,width:w-8,height:h-8,rx:3,fill:fill,"fill-opacity":0.94,
+    filter:"url(#washFine)"},svg);
+  el("rect",{x:4,y:4,width:w-8,height:h-8,rx:3,fill:fill,"fill-opacity":0.5,
+    filter:"url(#washMid)"},svg);
+  el("rect",{x:7,y:7,width:w-14,height:h-14,rx:2,fill:"none",
+    stroke:mint?"#8fc9bb":"#5560c9","stroke-opacity":0.5,"stroke-width":0.9,
+    filter:"url(#washFine)"},svg);
+  /* tone on tone relief */
+  const relief=el("g",{},svg);
+  const rcol = mint? "#9ed2c4" : "#28328f";
+  const n = Math.max(2,Math.floor(w/64));
+  for(let i=0;i<n;i++){
+    const s=strand(relief, 14+ (i+0.4)*(w-28)/n +(R()-0.5)*8, 8, h-8, 0.5, 10, 0.8);
+    s.setAttribute("stroke",rcol);
+    s.querySelectorAll("[fill='#ccd3f5']").forEach(c=>c.setAttribute("fill",rcol));
+  }
+  el("rect",{x:4,y:4,width:w-8,height:h-8,filter:"url(#grainA)",opacity:0.4},svg);
+  div.insertBefore(svg,div.firstChild);
+}
+function paintPanelPlates(panel){
+  panel.querySelectorAll(".plated").forEach(d=>{
+    if(!d.querySelector("svg.plate")) paintPlate(d);
+  });
+}
+function repaintTabs(){
+  document.querySelectorAll("#tabs .tab").forEach(b=>{
+    const o=b.querySelector("svg.plate"); if(o)o.remove();
+    paintPlate(b);
+  });
+}
+function ensureBg(){
+  const W = FRAME.clientWidth;
+  const H = FRAME.clientHeight;
+  if(paintedH === 0 || Math.abs(H - paintedH) > 40 || Math.abs(W - paintedW) > 40) paintBackground(W, H);
+}
+
+ensureBg();
+repaintTabs();
+paintPanelPlates(document.querySelector(".tab-panel.active"));
+
+/* the frame is the viewport; if a tab's content exceeds the height,
+   compress only the content column to fit. Re-measure after fonts and load,
+   since the embedded face changes text heights. */
+function fitFrame() {
+  const box = document.getElementById("fitbox");
+  const main = document.getElementById("main");
+  box.style.transform = "";
+  box.style.width = "";
+  const limit = main.getBoundingClientRect().bottom - 10;
+  let s = 1;
+  for (let i = 0; i < 5; i++) {
+    const r = box.getBoundingClientRect();
+    if (r.bottom <= limit + 1) break;
+    s = Math.max(0.42, s * (limit - r.top) / (r.bottom - r.top));
+    box.style.transformOrigin = "top left";
+    box.style.transform = "scale(" + s + ")";
+    box.style.width = (100 / s) + "%";
+  }
+}
+function refitPlates() {
+  const p = document.querySelector(".tab-panel.active");
+  if (!p) return;
+  p.querySelectorAll(".plated svg.plate").forEach(x => x.remove());
+  paintPanelPlates(p);
+}
+function refit() {
+  fitFrame();
+  requestAnimationFrame(() => { fitFrame(); refitPlates(); });
+}
+window.addEventListener("resize", () => { ensureBg(); refit(); });
+window.addEventListener("load", refit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(refit);
+setTimeout(refit, 250);
+setTimeout(refit, 900);
+refit();
+</script>
+</body>
+</html>
